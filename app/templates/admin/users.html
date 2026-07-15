@@ -1,0 +1,118 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_title %}Manage Users{% endblock %}
+
+{% block admin_content %}
+<div class="admin-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+  <div>
+    <h1>Manage Users</h1>
+    <p style="color:var(--text-secondary); margin: 0.25rem 0 0;">View, edit, and activate/deactivate accounts</p>
+  </div>
+  <a href="{{ url_for('admin.add_user') }}" class="btn btn-gold"><i class="bi bi-plus-lg"></i> Add New User</a>
+</div>
+
+<div class="card-luxury p-4">
+  <div class="table-responsive">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Verified</th>
+          <th>Status</th>
+          <th>Joined</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users.items %}
+        <tr>
+          <td>#{{ "%04d"|format(u.id) }}</td>
+          <td style="font-weight:600;">{{ u.username }}</td>
+          <td>{{ u.email }}</td>
+          <td>
+            <span class="badge" style="background:rgba(201,162,39,.1); color:var(--gold); border:1px solid rgba(201,162,39,.3); font-size:.75rem;">
+              {{ u.role.name }}
+            </span>
+          </td>
+          <td>
+            {% if u.email_verified %}
+            <span style="color:#2ECC71;"><i class="bi bi-patch-check-fill"></i> Yes</span>
+            {% else %}
+            <span style="color:var(--text-secondary);"><i class="bi bi-clock"></i> No</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if u.is_active %}
+            <span class="badge-status badge-confirmed">Active</span>
+            {% else %}
+            <span class="badge-status badge-cancelled">Deactivated</span>
+            {% endif %}
+          </td>
+          <td>{{ u.created_at.strftime('%d %b %Y') }}</td>
+          <td class="text-end">
+            <div class="d-flex justify-content-end gap-2">
+              <a href="{{ url_for('admin.edit_user', user_id=u.id) }}" class="btn btn-sm btn-gold" style="font-size: .8rem;">
+                Edit
+              </a>
+              <a href="{{ url_for('admin.toggle_user', user_id=u.id) }}" class="btn btn-sm btn-outline-gold" style="font-size: .8rem;">
+                {% if u.is_active %}Deactivate{% else %}Activate{% endif %}
+              </a>
+              {% if u.id != current_user.id %}
+              <form action="{{ url_for('admin.delete_user', user_id=u.id) }}" method="post" onsubmit="return confirm('Are you sure you want to delete user {{ u.username }}? This cannot be undone.');" style="display:inline;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-sm" style="background:transparent; border:1px solid #E74C3C; color:#E74C3C; font-size:.8rem; border-radius:.5rem;">
+                  Delete
+                </button>
+              </form>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="8" class="text-center py-4" style="color:var(--text-secondary)">No users found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  {% if users.pages > 1 %}
+  <nav class="mt-4 d-flex justify-content-center">
+    <ul class="pagination pagination-sm" style="gap:.25rem;">
+      {% if users.has_prev %}
+      <li class="page-item">
+        <a class="page-link" href="{{ url_for('admin.users', page=users.prev_num) }}"
+           style="background:var(--bg-card);border-color:var(--border-color);color:var(--text-primary);border-radius:.5rem;">
+          <i class="bi bi-chevron-left"></i>
+        </a>
+      </li>
+      {% endif %}
+      {% for p in users.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+        {% if p %}
+        <li class="page-item {% if p == users.page %}active{% endif %}">
+          <a class="page-link" href="{{ url_for('admin.users', page=p) }}"
+             style="background:{% if p == users.page %}var(--gold){% else %}var(--bg-card){% endif %};border-color:{% if p == users.page %}var(--gold){% else %}var(--border-color){% endif %};color:{% if p == users.page %}#0D0D1A{% else %}var(--text-primary){% endif %};border-radius:.5rem;font-weight:{% if p == users.page %}700{% else %}400{% endif %};">
+            {{ p }}
+          </a>
+        </li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link" style="background:var(--bg-card);border-color:var(--border-color);color:var(--text-secondary);">…</span></li>
+        {% endif %}
+      {% endfor %}
+      {% if users.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="{{ url_for('admin.users', page=users.next_num) }}"
+           style="background:var(--bg-card);border-color:var(--border-color);color:var(--text-primary);border-radius:.5rem;">
+          <i class="bi bi-chevron-right"></i>
+        </a>
+      </li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}

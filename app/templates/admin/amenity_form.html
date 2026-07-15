@@ -1,0 +1,65 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_title %}{{ title }}{% endblock %}
+
+{% block admin_content %}
+<div class="admin-header">
+  <div class="d-flex align-items-center gap-2 mb-1" style="color:var(--text-secondary); font-size:.85rem;">
+    <a href="{{ url_for('admin.amenities') }}" style="color:var(--gold)">Amenities</a>
+    <i class="bi bi-chevron-right" style="font-size:.7rem"></i>
+    <span>{{ title }}</span>
+  </div>
+  <h1>{{ title }}</h1>
+</div>
+
+<div class="card-luxury p-4 p-md-5" style="max-width: 800px;">
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    
+    <div class="row g-3">
+      <!-- Amenity Name -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.name.label.text }}</label>
+        {{ form.name(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);", placeholder="e.g. In-room Nespresso Machine") }}
+        {% for err in form.name.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Icon Class -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.icon.label.text }}</label>
+        {{ form.icon(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);", placeholder="e.g. bi-wifi") }}
+        {% for err in form.icon.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Category -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.category.label.text }}</label>
+        {{ form.category(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);") }}
+        {% for err in form.category.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Active Status -->
+      <div class="col-md-6 d-flex align-items-center">
+        <div class="form-check" style="margin-top: 1.8rem;">
+          {{ form.is_active(class="form-check-input", style="background:var(--bg-primary); border-color:var(--border-color); cursor:pointer;") }}
+          <label class="form-check-label ms-2" for="is_active" style="color:var(--text-primary); cursor:pointer;">
+            {{ form.is_active.label.text }}
+          </label>
+          {% for err in form.is_active.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="col-12">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.description.label.text }}</label>
+        {{ form.description(class="form-control", rows=4, style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary); resize:none;", placeholder="Optional description of the amenity...") }}
+        {% for err in form.description.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <div class="col-12 mt-4 d-flex gap-3">
+        <button type="submit" class="btn btn-gold px-5">{{ form.submit.label.text }}</button>
+        <a href="{{ url_for('admin.amenities') }}" class="btn" style="background:transparent; border:1px solid var(--border-color); color:var(--text-secondary);">Cancel</a>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_title %}Manage Amenities{% endblock %}
+
+{% block admin_content %}
+<div class="admin-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+  <div>
+    <h1>Manage Amenities</h1>
+    <p style="color:var(--text-secondary); margin: 0.25rem 0 0;">Create and manage resort and room amenities</p>
+  </div>
+  <a href="{{ url_for('admin.add_amenity') }}" class="btn btn-gold">
+    <i class="bi bi-plus-lg me-1"></i> Add Amenity
+  </a>
+</div>
+
+<div class="card-luxury p-4">
+  <div class="table-responsive">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Icon</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in amenities %}
+        <tr>
+          <td>#{{ "%03d"|format(a.id) }}</td>
+          <td>
+            <div class="d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; border-radius: .25rem; background: rgba(212, 175, 55, 0.1);">
+              <i class="bi {{ a.icon if a.icon else 'bi-check-circle' }} text-gold"></i>
+            </div>
+          </td>
+          <td style="font-weight:600;">{{ a.name }}</td>
+          <td>
+            <span class="badge" style="background: rgba(212, 175, 55, 0.1); color: var(--gold); border: 1px solid rgba(212, 175, 55, 0.2); font-size: .75rem; text-transform: uppercase;">
+              {{ a.category }}
+            </span>
+          </td>
+          <td style="max-width: 300px; font-size: .85rem; color:var(--text-secondary); text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">
+            {{ a.description if a.description else '-' }}
+          </td>
+          <td>
+            {% if a.is_active %}
+            <span class="text-success"><i class="bi bi-check-circle-fill"></i> Active</span>
+            {% else %}
+            <span style="color: var(--text-secondary);"><i class="bi bi-x-circle"></i> Inactive</span>
+            {% endif %}
+          </td>
+          <td class="text-end">
+            <div class="d-flex justify-content-end gap-2">
+              <a href="{{ url_for('admin.edit_amenity', amenity_id=a.id) }}" class="btn btn-sm btn-outline-gold" style="font-size:.8rem;">
+                Edit
+              </a>
+              <form action="{{ url_for('admin.delete_amenity', amenity_id=a.id) }}" method="post" onsubmit="return confirm('Are you sure you want to delete amenity: {{ a.name }}?');" style="display:inline;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-sm" style="background:transparent; border:1px solid #E74C3C; color:#E74C3C; font-size:.8rem; border-radius:.5rem;">
+                  Delete
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" class="text-center py-4" style="color:var(--text-secondary)">No amenities found. <a href="{{ url_for('admin.add_amenity') }}" style="color:var(--gold)">Add one now</a>.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

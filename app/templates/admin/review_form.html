@@ -1,0 +1,64 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_title %}{{ title }}{% endblock %}
+
+{% block admin_content %}
+<div class="admin-header">
+  <div class="d-flex align-items-center gap-2 mb-1" style="color:var(--text-secondary); font-size:.85rem;">
+    <a href="{{ url_for('admin.reviews') }}" style="color:var(--gold)">Reviews</a>
+    <i class="bi bi-chevron-right" style="font-size:.7rem"></i>
+    <span>{{ title }}</span>
+  </div>
+  <h1>{{ title }}</h1>
+</div>
+
+<div class="card-luxury p-4 p-md-5" style="max-width: 800px;">
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="row g-3">
+
+      <!-- Hotel -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.hotel_id.label.text }}</label>
+        {{ form.hotel_id(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);") }}
+        {% for err in form.hotel_id.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- User / Guest -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.user_id.label.text }}</label>
+        {{ form.user_id(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);") }}
+        {% for err in form.user_id.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Rating -->
+      <div class="col-md-4">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.rating.label.text }}</label>
+        {{ form.rating(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);") }}
+        {% for err in form.rating.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Review Comment -->
+      <div class="col-12">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.comment.label.text }}</label>
+        {{ form.comment(class="form-control", rows=5, style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary); resize:none;", placeholder="Write the guest's review or testimonial here...") }}
+        {% for err in form.comment.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      {% if review %}
+      <div class="col-12">
+        <div class="p-3 rounded" style="background:rgba(201,162,39,.08); border:1px solid rgba(201,162,39,.2); font-size:.82rem; color:var(--text-secondary);">
+          <i class="bi bi-info-circle" style="color:var(--gold);"></i>
+          Editing Review ID <strong style="color:var(--gold);">#{{ review.id }}</strong>
+          posted on {{ review.created_at.strftime('%d %b %Y') }}
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="col-12 mt-4 d-flex gap-3">
+        <button type="submit" class="btn btn-gold px-5">{{ form.submit.label.text }}</button>
+        <a href="{{ url_for('admin.reviews') }}" class="btn" style="background:transparent; border:1px solid var(--border-color); color:var(--text-secondary);">Cancel</a>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

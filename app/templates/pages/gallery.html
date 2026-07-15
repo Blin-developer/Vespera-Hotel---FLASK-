@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% block title %}The Vespera Visual Gallery{% endblock %}
+{% block meta_description %}Browse the high-resolution photo portfolio of The Vespera Collection, including our 5-star spa facilities, dining rooms, pools, and penthouses.{% endblock %}
+
+{% block extra_css %}
+<style>
+.gallery-grid { columns: 3; column-gap: 1.25rem; }
+@media (max-width: 992px) { .gallery-grid { columns: 2; } }
+@media (max-width: 576px) { .gallery-grid { columns: 1; } }
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 1.25rem;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+}
+.gallery-item img {
+  width: 100%;
+  display: block;
+  transition: transform 0.6s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+.gallery-item .gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(7, 8, 11, 0.9) 0%, rgba(7, 8, 11, 0.2) 65%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+}
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+.gallery-overlay-text {
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+/* Lightbox Popup */
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 8, 11, 0.97);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(15px);
+  padding: 2rem;
+}
+#lightbox.active {
+  display: flex;
+}
+#lightbox img {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+#lightbox-close {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  color: var(--gold);
+  font-size: 2.25rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: var(--transition);
+}
+#lightbox-close:hover {
+  transform: scale(1.1);
+  color: var(--gold-light);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Header -->
+<section class="page-header" style="background: linear-gradient(rgba(7, 8, 11, 0.6), rgba(7, 8, 11, 0.8)), url('https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1600&h=700&q=80') center/cover no-repeat;">
+  <div class="container">
+    <div class="section-label" style="color: var(--gold);">✦ VISUAL ARCHIVES</div>
+    <h1 class="page-header-title">The Vespera Gallery</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb breadcrumb-luxury justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{{ url_for('main.home') }}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Gallery</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- Filter Tabs -->
+<section style="background: var(--bg-secondary); padding: 2rem 0; border-bottom: 1px solid var(--border-color);">
+  <div class="container">
+    <div class="d-flex flex-wrap gap-2 justify-content-center" id="gallery-filters">
+      {% for cat in ['All', 'Hotels', 'Suites', 'Pools', 'Dining', 'Spa'] %}
+      <button class="btn btn-sm gallery-filter {% if loop.first %}active{% endif %}"
+              data-filter="{{ cat.lower() }}"
+              style="background: {% if loop.first %}var(--gold-gradient){% else %}transparent{% endif %};
+                     color: {% if loop.first %}var(--dark){% else %}var(--text-secondary){% endif %};
+                     border: 1px solid {% if loop.first %}var(--gold){% else %}var(--border-color){% endif %};
+                     border-radius: 2rem; padding: .5rem 1.5rem; font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; transition: var(--transition);">
+        {{ cat }}
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Grid -->
+<section class="section-padding bg-dark-luxury">
+  <div class="container">
+    <div class="gallery-grid" id="gallery-grid">
+      {% for img in images %}
+      {% set src = img.image_url if (img.image_url and img.image_url.startswith('http')) else url_for('static', filename='uploads/gallery/' ~ img.image_url) %}
+      <div class="gallery-item" data-category="{{ img.category.lower() }}" onclick="openLightbox('{{ src }}', '{{ img.title }}')">
+        <img src="{{ src }}" alt="{{ img.title }}" loading="lazy">
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-text">
+            <i class="bi bi-zoom-in me-2 text-gold"></i>{{ img.title }}
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <div class="col-12 text-center py-5">
+        <p style="color:var(--text-secondary)">No gallery images currently available.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox Modal -->
+<div id="lightbox">
+  <button id="lightbox-close" onclick="closeLightbox()"><i class="bi bi-x-lg"></i></button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function openLightbox(src, alt) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox-img').alt = alt;
+  document.getElementById('lightbox').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this) closeLightbox();
+});
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+
+// Category Filtering Functionality
+document.querySelectorAll('.gallery-filter').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.gallery-filter').forEach(b => {
+      b.style.background = 'transparent';
+      b.style.color = 'var(--text-secondary)';
+      b.style.borderColor = 'var(--border-color)';
+    });
+    this.style.background = 'var(--gold-gradient)';
+    this.style.color = 'var(--dark)';
+    this.style.borderColor = 'var(--gold)';
+
+    const filter = this.dataset.filter;
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      if (filter === 'all' || item.dataset.category === filter) {
+        item.style.display = '';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  });
+});
+</script>
+{% endblock %}

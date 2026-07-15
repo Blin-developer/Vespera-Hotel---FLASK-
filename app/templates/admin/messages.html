@@ -1,0 +1,59 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_title %}Manage Messages{% endblock %}
+
+{% block admin_content %}
+<div class="admin-header">
+  <h1>Contact Messages</h1>
+  <p style="color:var(--text-secondary); margin: 0.25rem 0 0;">View and manage guest queries submitted via contact form</p>
+</div>
+
+<div class="card-luxury p-4">
+  <div class="table-responsive">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>From</th>
+          <th>Subject</th>
+          <th>Message</th>
+          <th>Date</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in messages %}
+        <tr>
+          <td>#{{ "%04d"|format(m.id) }}</td>
+          <td>
+            <div style="font-weight:600;">{{ m.name }}</div>
+            <div style="font-size:.75rem; color:var(--text-secondary)">{{ m.email }}</div>
+          </td>
+          <td style="font-weight:600;">{{ m.subject }}</td>
+          <td>
+            <div style="max-width:400px; font-size:.85rem; line-height:1.6; color:var(--text-secondary); white-space:pre-wrap;">{{ m.message }}</div>
+          </td>
+          <td>{{ m.created_at.strftime('%d %b %Y, %H:%M') }}</td>
+          <td class="text-end">
+            <div class="d-flex justify-content-end gap-2">
+              <a href="{{ url_for('admin.reply_message', msg_id=m.id) }}" class="btn btn-sm btn-gold" style="font-size: .8rem;">
+                Reply
+              </a>
+              <form action="{{ url_for('admin.delete_message', msg_id=m.id) }}" method="post" onsubmit="return confirm('Are you sure you want to delete this message?');" style="display:inline;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-sm" style="background:transparent; border:1px solid #E74C3C; color:#E74C3C; font-size:.8rem; border-radius:.5rem;">
+                  Delete
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="6" class="text-center py-4" style="color:var(--text-secondary)">No messages found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

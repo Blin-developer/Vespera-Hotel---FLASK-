@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}About The Vespera Collection{% endblock %}
+{% block meta_description %}Learn about The Vespera Collection - our legacy, design philosophy, values, and leadership behind our world-class 5-star hotel resorts.{% endblock %}
+
+{% block content %}
+
+<!-- Header -->
+<section class="page-header" style="background: linear-gradient(rgba(7, 8, 11, 0.6), rgba(7, 8, 11, 0.8)), url('https://images.unsplash.com/photo-1549294413-26f195200c16?auto=format&fit=crop&w=1600&h=700&q=80') center/cover no-repeat;">
+  <div class="container">
+    <div class="section-label" style="color: var(--gold);">✦ TIMELESS LEGACY</div>
+    <h1 class="page-header-title">Our Story & Heritage</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb breadcrumb-luxury justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{{ url_for('main.home') }}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">About Us</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- Heritage Section -->
+<section class="section-padding bg-dark-luxury">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="position-relative" style="border-radius: var(--border-radius-lg); overflow: hidden; aspect-ratio: 4/3; border: 1px solid var(--border-color);">
+          <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&h=600&q=80"
+               alt="Vespera Palazzo Rome Heritage" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="section-label">✦ THE GOLD STANDARD</div>
+        <h2 style="font-family: var(--font-serif); font-size: 2.5rem; color: var(--text-primary); margin: 1rem 0 1.5rem; font-weight: 300;">
+          A Legacy of <span style="color: var(--gold); font-style: italic;">Refined Excellence</span>
+        </h2>
+        <p style="color: var(--text-secondary); line-height: 1.9; margin-bottom: 1.5rem;">
+          Established as a singular boutique palazzo reserve in Florence, The Vespera Collection has grown to dictate terms in international 5-star hospitality. Our philosophy remains unchanged: luxury is not simply about physical spaces, but the silent orchestration of unforgettable experiences.
+        </p>
+        <p style="color: var(--text-secondary); line-height: 1.9; margin-bottom: 2rem;">
+          From the thread count of Egyptian organic cotton linens to the temperature of cellar vintages welcomed upon arrival, we arrange every layer to accommodate your absolute comfort.
+        </p>
+        
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="p-3 card-glass" style="border-radius: var(--border-radius); border: 1px solid var(--border-color);">
+              <div style="font-size: 1.8rem; font-weight: 300; color: var(--gold); font-family: var(--font-serif);">6</div>
+              <div style="color: var(--text-secondary); font-size: .75rem; text-transform: uppercase;">Flagship Resumes</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="p-3 card-glass" style="border-radius: var(--border-radius); border: 1px solid var(--border-color);">
+              <div style="font-size: 1.8rem; font-weight: 300; color: var(--gold); font-family: var(--font-serif);">100%</div>
+              <div style="color: var(--text-secondary); font-size: .75rem; text-transform: uppercase;">Private Owned</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values Section -->
+<section class="section-padding" style="background: var(--bg-secondary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">✦ OUR FOUNDATIONS</div>
+      <h2 class="section-title">The Vespera <span>Creed</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="row g-4">
+      {% for icon, title, text in [
+        ('bi-gem', 'Uncompromised Detail', 'We construct only the finest finishes. Every material, sound layer, and menu ingredient is tested to satisfy 5-star demands.'),
+        ('bi-heart', 'Bespoke Anticipation', 'Service is invisible yet present. Our concierge staff are qualified to organize custom needs before you articulate them.'),
+        ('bi-globe', 'Local Authenticity', 'Each destination blends native architecture and culture with Vespera standards, presenting authentic travel retreats.'),
+        ('bi-shield-check', 'Total Discretion', 'Protecting your tranquility and privacy is our highest priority. We afford quiet sanctuaries for high-profile stays.')
+      ] %}
+      <div class="col-md-6 col-lg-3">
+        <div class="card-glass p-4 text-center h-100" style="border: 1px solid var(--border-color); border-radius: var(--border-radius-lg);">
+          <div class="mb-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; border-radius: 50%; background: rgba(212, 175, 55, 0.1); margin: 0 auto;">
+            <i class="bi {{ icon }} fs-4 text-gold"></i>
+          </div>
+          <h4 style="color: var(--text-primary); font-family: var(--font-serif); margin-bottom: .75rem; font-weight: 600;">{{ title }}</h4>
+          <p style="color: var(--text-secondary); font-size: .85rem; line-height: 1.7; margin: 0;">{{ text }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Leadership -->
+<section class="section-padding bg-dark-luxury">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">✦ STEWARDS OF LUXURY</div>
+      <h2 class="section-title">Collection <span>Leadership</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="row g-4 justify-content-center">
+      {% for name, role in [
+        ('Lord Charles Vane', 'Founder & Managing Director'),
+        ('Elena Rostova', 'Chief Guest Experience Officer'),
+        ('Marcus Sterling', 'Global Hospitality Architect'),
+        ('Aiko Tanaka', 'Director of Wellness & Spa')
+      ] %}
+      <div class="col-sm-6 col-lg-3">
+        <div class="card-glass p-4 text-center h-100" style="border: 1px solid var(--border-color); border-radius: var(--border-radius-lg);">
+          <img src="https://ui-avatars.com/api/?name={{ name.replace(' ','+') }}&background=d4af37&color=07080b&bold=true&size=96"
+               class="rounded-circle mb-3" width="70" height="70" alt="{{ name }}" style="border: 2px solid var(--gold);">
+          <h5 style="color: var(--text-primary); font-family: var(--font-serif); margin-bottom: .25rem; font-weight: 600;">{{ name }}</h5>
+          <div style="color: var(--gold); font-size: .8rem; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase;">{{ role }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Call to action -->
+<section class="section-padding bg-secondary text-center" style="border-top: 1px solid var(--border-color);">
+  <div class="container">
+    <div class="section-label">✦ START YOUR EXPERIENCE</div>
+    <h2 class="section-title" style="color:white; margin:1rem 0;">Discover Timeless Hospitality</h2>
+    <p style="color:var(--text-secondary); max-width: 500px; margin: 0 auto 2.5rem;">
+      Let us arrange your next escape to Rome, Santorini, Dubai, Kyoto, Switzerland, or New York.
+    </p>
+    <div class="d-flex justify-content-center gap-3">
+      <a href="{{ url_for('main.hotels') }}" class="btn btn-gold px-4 py-3">View Destinations</a>
+      <a href="{{ url_for('main.contact') }}" class="btn btn-outline-gold px-4 py-3">Contact Concierge</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

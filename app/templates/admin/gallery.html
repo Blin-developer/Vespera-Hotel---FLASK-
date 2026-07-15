@@ -1,0 +1,77 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_title %}Manage Gallery{% endblock %}
+
+{% block admin_content %}
+<div class="admin-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+  <div>
+    <h1>Manage Gallery</h1>
+    <p style="color:var(--text-secondary); margin: 0.25rem 0 0;">Upload, edit, and categorize visual assets for the hotel gallery</p>
+  </div>
+  <a href="{{ url_for('admin.add_gallery') }}" class="btn btn-gold">
+    <i class="bi bi-plus-lg me-1"></i> Add Gallery Image
+  </a>
+</div>
+
+<div class="card-luxury p-4">
+  <div class="table-responsive">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Preview</th>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Featured</th>
+          <th>Sort Order</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for img in images %}
+        <tr>
+          <td>#{{ "%03d"|format(img.id) }}</td>
+          <td>
+            {% if img.image_url and img.image_url.startswith('http') %}
+            <img src="{{ img.image_url }}" alt="{{ img.title }}" style="width:70px; height:45px; object-fit:cover; border-radius:.25rem; border: 1px solid var(--border-color);">
+            {% else %}
+            <img src="{{ url_for('static', filename='uploads/gallery/' ~ (img.image_url if img.image_url else 'default_gallery.jpg')) }}" alt="{{ img.title }}" style="width:70px; height:45px; object-fit:cover; border-radius:.25rem; border: 1px solid var(--border-color);">
+            {% endif %}
+          </td>
+          <td style="font-weight:600;">{{ img.title }}</td>
+          <td>
+            <span class="badge" style="background: rgba(212, 175, 55, 0.1); color: var(--gold); border: 1px solid rgba(212, 175, 55, 0.2); font-size: .75rem; text-transform: uppercase;">
+              {{ img.category }}
+            </span>
+          </td>
+          <td>
+            {% if img.is_featured %}
+            <span class="text-success"><i class="bi bi-check-circle-fill"></i> Yes</span>
+            {% else %}
+            <span style="color: var(--text-secondary);"><i class="bi bi-x-circle"></i> No</span>
+            {% endif %}
+          </td>
+          <td>{{ img.sort_order }}</td>
+          <td class="text-end">
+            <div class="d-flex justify-content-end gap-2">
+              <a href="{{ url_for('admin.edit_gallery', img_id=img.id) }}" class="btn btn-sm btn-outline-gold" style="font-size:.8rem;">
+                Edit
+              </a>
+              <form action="{{ url_for('admin.delete_gallery', img_id=img.id) }}" method="post" onsubmit="return confirm('Are you sure you want to delete this gallery image?');" style="display:inline;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-sm" style="background:transparent; border:1px solid #E74C3C; color:#E74C3C; font-size:.8rem; border-radius:.5rem;">
+                  Delete
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" class="text-center py-4" style="color:var(--text-secondary)">No gallery images found. <a href="{{ url_for('admin.add_gallery') }}" style="color:var(--gold)">Add one now</a>.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

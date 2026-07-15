@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Terms & Conditions{% endblock %}
+{% block meta_description %}Read the Terms and Conditions governing the use of The Vespera Collection's website and reservation services.{% endblock %}
+
+{% block content %}
+<section style="padding-top:140px;padding-bottom:60px;background:var(--bg-primary);">
+  <div class="container text-center">
+    <div class="section-label">✦ LEGAL</div>
+    <h1 class="section-title">Terms & <span>Conditions</span></h1>
+    <div class="section-divider"></div>
+    <p style="color:var(--text-secondary);">Effective Date: July 1, 2026 · Version 3.0</p>
+  </div>
+</section>
+
+<section class="section-padding" style="background:var(--bg-secondary);">
+  <div class="container" style="max-width:860px;">
+    <div class="card-luxury p-4 p-md-5">
+      {% set terms = [
+        ('1. Acceptance of Terms', 'By accessing or using the The Vespera Collection platform ("Platform"), you agree to be bound by these Terms and Conditions ("Terms"). If you do not agree with any part of these Terms, you must not use our Platform. These Terms apply to all users including guests, registered members, and visitors.'),
+        ('2. Account Registration', 'To make reservations, you must create an account with accurate and complete information. You are responsible for maintaining the confidentiality of your account credentials and for all activities occurring under your account. You must notify us immediately of any unauthorized use. Users must be at least 18 years of age.'),
+        ('3. Reservation & Booking Policy', 'All reservations are subject to availability at the time of booking. A reservation is confirmed only upon successful payment processing and issuance of a booking reference number. We reserve the right to decline reservations at our discretion. Reservations are personal and non-transferable.'),
+        ('4. Pricing & Payment', 'All prices displayed are in US Dollars (USD) unless otherwise stated, and include applicable taxes and service fees. Payment is due in full at the time of booking. We accept major credit cards, PayPal, and cash (payable at hotel). We reserve the right to adjust prices without notice for future bookings.'),
+        ('5. Cancellation & Refund Policy', 'Cancellations made 48 or more hours before the check-in date are eligible for a full refund. Cancellations made less than 48 hours before check-in may be subject to a one-night retention charge. No-shows forfeit the full booking amount. Refunds are processed within 5–10 business days to the original payment method.'),
+        ('6. Check-in & Check-out', 'Standard check-in time is 15:00 (3:00 PM). Standard check-out time is 12:00 (noon). Early check-in and late check-out are subject to availability and may incur additional charges. Failure to check in on the scheduled date without prior notification may result in cancellation of the reservation.'),
+        ('7. Guest Conduct', 'Guests are expected to conduct themselves in a manner respectful of other guests, staff, and hotel property. Hotels reserve the right to request guests to vacate the premises without refund if conduct is deemed inappropriate, illegal, or disruptive. Damage to hotel property will be charged to the guest\'s account.'),
+        ('8. Intellectual Property', 'All content on the Platform, including text, images, logos, design, and software, is the property of The Vespera Collection and is protected by applicable intellectual property laws. Reproduction, distribution, or commercial use of any content without written authorization is strictly prohibited.'),
+        ('9. Limitation of Liability', 'The Vespera Collection shall not be liable for indirect, incidental, special, or consequential damages arising from your use of the Platform or hotel services. Our total liability shall not exceed the amount paid for the reservation giving rise to the claim. Some jurisdictions do not permit limitation of liability, so these limitations may not apply to you.'),
+        ('10. Governing Law & Disputes', 'These Terms are governed by the laws of the State of New York, USA. Any disputes arising from these Terms or your use of the Platform shall be subject to the exclusive jurisdiction of the courts of New York County. We encourage resolving disputes amicably by contacting our customer service team first.'),
+        ('11. Modifications to Terms', 'We reserve the right to modify these Terms at any time. Material changes will be communicated via email or prominent notice on the Platform. Continued use of the Platform following notification of changes constitutes acceptance of the updated Terms.'),
+        ('12. Contact', 'Questions regarding these Terms should be directed to: legal@luxuryhotels.com or The Vespera Collection, 150 Park Avenue, New York, NY 10017, USA.'),
+      ] %}
+      {% for title, text in terms %}
+      <div class="mb-4 pb-4 {% if not loop.last %}border-bottom{% endif %}" style="border-color:var(--border-color) !important;">
+        <h4 style="font-family:var(--font-serif);color:var(--gold);margin-bottom:.75rem;font-size:1.1rem;">{{ title }}</h4>
+        <p style="color:var(--text-secondary);line-height:1.9;margin:0;">{{ text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

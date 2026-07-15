@@ -1,0 +1,96 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_title %}Manage Payments{% endblock %}
+
+{% block admin_content %}
+<div class="admin-header">
+  <h1>Transaction History</h1>
+  <p style="color:var(--text-secondary); margin: 0.25rem 0 0;">View financial records and transaction logs</p>
+</div>
+
+<div class="card-luxury p-4">
+  <div class="table-responsive">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Transaction ID</th>
+          <th>Booking Ref</th>
+          <th>Guest</th>
+          <th>Method</th>
+          <th>Amount Paid</th>
+          <th>Status</th>
+          <th>Processed At</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in payments.items %}
+        <tr>
+          <td><strong style="color:var(--gold);">{{ p.transaction_id }}</strong></td>
+          <td>
+            <a href="{{ url_for('admin.reservations') }}" style="color:var(--text-primary); text-decoration:underline;">
+              {{ p.reservation.room.room_type.hotel.name }}
+            </a>
+          </td>
+          <td>
+            <div style="font-weight:600;">{{ p.reservation.user.username }}</div>
+            <div style="font-size:.75rem; color:var(--text-secondary)">{{ p.reservation.user.email }}</div>
+          </td>
+          <td>
+            <div class="d-flex align-items-center gap-1">
+              <i class="bi bi-{% if p.payment_method == 'Credit Card' %}credit-card{% elif p.payment_method == 'PayPal' %}paypal{% else %}cash-coin{% endif %} text-gold"></i>
+              <span>{{ p.payment_method }}</span>
+            </div>
+          </td>
+          <td style="font-weight:600; color:var(--gold);">${{ "%.2f"|format(p.amount) }}</td>
+          <td>
+            <span class="badge-status badge-{% if p.payment_status == 'Completed' %}confirmed{% elif p.payment_status == 'Refunded' %}refunded{% else %}cancelled{% endif %}">
+              {{ p.payment_status }}
+            </span>
+          </td>
+          <td>{{ p.created_at.strftime('%d %b %Y, %H:%M') }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" class="text-center py-4" style="color:var(--text-secondary)">No transactions recorded.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  {% if payments.pages > 1 %}
+  <nav class="mt-4 d-flex justify-content-center">
+    <ul class="pagination pagination-sm" style="gap:.25rem;">
+      {% if payments.has_prev %}
+      <li class="page-item">
+        <a class="page-link" href="{{ url_for('admin.payments', page=payments.prev_num) }}"
+           style="background:var(--bg-card);border-color:var(--border-color);color:var(--text-primary);border-radius:.5rem;">
+          <i class="bi bi-chevron-left"></i>
+        </a>
+      </li>
+      {% endif %}
+      {% for p in payments.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+        {% if p %}
+        <li class="page-item {% if p == payments.page %}active{% endif %}">
+          <a class="page-link" href="{{ url_for('admin.payments', page=p) }}"
+             style="background:{% if p == payments.page %}var(--gold){% else %}var(--bg-card){% endif %};border-color:{% if p == payments.page %}var(--gold){% else %}var(--border-color){% endif %};color:{% if p == payments.page %}#0D0D1A{% else %}var(--text-primary){% endif %};border-radius:.5rem;font-weight:{% if p == payments.page %}700{% else %}400{% endif %};">
+            {{ p }}
+          </a>
+        </li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link" style="background:var(--bg-card);border-color:var(--border-color);color:var(--text-secondary);">…</span></li>
+        {% endif %}
+      {% endfor %}
+      {% if payments.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="{{ url_for('admin.payments', page=payments.next_num) }}"
+           style="background:var(--bg-card);border-color:var(--border-color);color:var(--text-primary);border-radius:.5rem;">
+          <i class="bi bi-chevron-right"></i>
+        </a>
+      </li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}

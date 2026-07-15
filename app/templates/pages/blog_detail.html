@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block meta_description %}{{ post.excerpt[:160] }}{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<section class="page-header" style="background: linear-gradient(rgba(7, 8, 11, 0.6), rgba(7, 8, 11, 0.8)), url('{{ post.image_url if post.image_url and post.image_url.startswith("http") else "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1600&h=700&fit=crop&q=80" }}') center/cover no-repeat;">
+  <div class="container">
+    <div class="section-label" style="color: var(--gold);">✦ {{ post.category | upper }}</div>
+    <h1 class="page-header-title">{{ post.title }}</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb breadcrumb-luxury justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{{ url_for('main.home') }}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{{ url_for('main.blog') }}">Blog</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ post.title[:40] }}...</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- Article Content -->
+<section class="section-padding bg-dark-luxury">
+  <div class="container">
+    <div class="row g-5">
+      <!-- Main Content -->
+      <div class="col-lg-8">
+        <div class="card-glass p-4 p-md-5" style="border: 1px solid var(--border-color); border-radius: var(--border-radius-lg);">
+          <!-- Meta -->
+          <div class="d-flex align-items-center gap-3 mb-4 flex-wrap">
+            <img src="https://ui-avatars.com/api/?name={{ post.author.replace(' ','+') }}&background=C9A227&color=0D0D1A&bold=true&size=48"
+                 class="rounded-circle" width="48" height="48" style="border: 2px solid var(--gold);">
+            <div>
+              <div style="color: var(--text-primary); font-weight: 600; font-size: .95rem;">{{ post.author }}</div>
+              <div style="color: var(--text-secondary); font-size: .8rem;">
+                <i class="bi bi-calendar3 me-1"></i>{{ post.created_at.strftime('%B %d, %Y') }}
+                <span class="mx-2">·</span>
+                <span style="background:rgba(201,162,39,.1);color:var(--gold);font-size:.7rem;font-weight:600;padding:.2rem .6rem;border-radius:2rem;border:1px solid rgba(201,162,39,.3);">{{ post.category }}</span>
+              </div>
+            </div>
+          </div>
+
+          {% if post.image_url %}
+          <div style="border-radius: var(--border-radius-lg); overflow: hidden; margin-bottom: 2rem; border: 1px solid var(--border-color);">
+            <img src="{{ post.image_url if post.image_url.startswith('http') else url_for('static', filename='uploads/blog/' ~ post.image_url) }}"
+                 alt="{{ post.title }}" style="width: 100%; max-height: 500px; object-fit: cover;">
+          </div>
+          {% endif %}
+
+          <!-- Article Body -->
+          <div style="color: var(--text-secondary); font-size: .95rem; line-height: 2;">
+            {{ post.content | safe }}
+          </div>
+
+          <!-- Share -->
+          <div class="mt-5 pt-4" style="border-top: 1px solid var(--border-color);">
+            <div style="color: var(--text-secondary); font-size: .8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem;">Share This Article</div>
+            <div class="d-flex gap-2">
+              <a href="#" class="social-icon" title="Facebook"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="social-icon" title="Twitter"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" class="social-icon" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="col-lg-4">
+        {% if recent_posts %}
+        <div class="card-glass p-4" style="border: 1px solid var(--border-color); border-radius: var(--border-radius-lg);">
+          <h5 style="color: var(--gold); font-family: var(--font-serif); margin-bottom: 1.5rem; font-weight: 500;">Recent Articles</h5>
+          {% for rp in recent_posts %}
+          <a href="{{ url_for('main.blog_detail', slug=rp.slug) }}" class="d-flex gap-3 mb-3 text-decoration-none" style="transition: var(--transition);">
+            {% if rp.image_url %}
+            <img src="{{ rp.image_url if rp.image_url.startswith('http') else url_for('static', filename='uploads/blog/' ~ rp.image_url) }}"
+                 alt="{{ rp.title }}" style="width: 80px; height: 60px; object-fit: cover; border-radius: var(--border-radius); border: 1px solid var(--border-color);" loading="lazy">
+            {% endif %}
+            <div>
+              <div style="color: var(--text-primary); font-size: .85rem; font-weight: 600; line-height: 1.4; -webkit-line-clamp: 2; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden;">{{ rp.title }}</div>
+              <div style="color: var(--text-secondary); font-size: .7rem; margin-top: 4px;">{{ rp.created_at.strftime('%b %d, %Y') }}</div>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Back to Blog -->
+        <div class="mt-4">
+          <a href="{{ url_for('main.blog') }}" class="btn btn-outline-gold w-100 py-3">
+            <i class="bi bi-arrow-left me-2"></i>Back to All Articles
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

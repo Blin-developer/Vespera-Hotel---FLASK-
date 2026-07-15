@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Bespoke Services - The Vespera Collection{% endblock %}
+{% block meta_description %}Explore our premium 5-star services, including 24/7 personal butler attendance, private charters, thermal pool access, and sommelier vaults.{% endblock %}
+
+{% block content %}
+
+<!-- Header -->
+<section class="page-header" style="background: linear-gradient(rgba(7, 8, 11, 0.6), rgba(7, 8, 11, 0.8)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&h=700&q=80') center/cover no-repeat;">
+  <div class="container">
+    <div class="section-label" style="color: var(--gold);">✦ SERVICE MANIFESTO</div>
+    <h1 class="page-header-title">Bespoke Guest Services</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb breadcrumb-luxury justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{{ url_for('main.home') }}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Services</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- Services Grid -->
+<section class="section-padding bg-dark-luxury">
+  <div class="container">
+    <div class="row g-4">
+      {% for s in services %}
+      <div class="col-md-6 col-lg-3 fade-in-up" style="animation-delay:{{ loop.index0 * 0.06 }}s">
+        <div class="card-glass p-4 h-100" style="border: 1px solid var(--border-color); border-radius: var(--border-radius-lg);">
+          <div class="mb-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; border-radius: var(--border-radius); background: rgba(212, 175, 55, 0.1);">
+            <i class="bi {{ s.icon if s.icon else 'bi-stars' }} fs-3 text-gold"></i>
+          </div>
+          <h4 style="color: var(--text-primary); font-family: var(--font-serif); margin-bottom: .25rem; font-weight: 600;">{{ s.name }}</h4>
+          <div style="color: var(--gold); font-size: .75rem; font-weight: 500; text-transform: uppercase; margin-bottom: .75rem;">
+            {% if s.price %}From ${{ "%.2f"|format(s.price) }}{% else %}Complimentary{% endif %}
+          </div>
+          <p style="color: var(--text-secondary); font-size: .85rem; line-height: 1.7; margin: 0;">{{ s.description }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Journey Process -->
+<section class="section-padding" style="background: var(--bg-secondary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">✦ DIRECT ARRANGEMENT</div>
+      <h2 class="section-title">Your Journey <span>Unfolds</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="row g-4">
+      {% for num, title, text in [
+        ('01', 'Choose Destination', 'Browse our 6 flagship boutique hotels across Rome, Santorini, Kyoto, Dubai, Zermatt, and New York.'),
+        ('02', 'Tailor Amenities', 'Select suite styles and coordinate airport transfers, sommelier options, or private cabanas.'),
+        ('03', 'Secure Confirmation', 'Book securely using our encrypted gateway. A PDF booking receipt will generate immediately.'),
+        ('04', 'Arrival & Experience', 'Arrive to private butler attendance, ready to support check-in and luggage logistics.')
+      ] %}
+      <div class="col-sm-6 col-lg-3">
+        <div class="text-center">
+          <div style="width: 60px; height: 60px; border-radius: 50%; background: rgba(212, 175, 55, 0.1); border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; font-size: 1.2rem; font-weight: 700; color: var(--gold); font-family: var(--font-serif);">{{ num }}</div>
+          <h5 style="color: var(--text-primary); font-family: var(--font-serif); margin-bottom: .75rem; font-weight: 600;">{{ title }}</h5>
+          <p style="color: var(--text-secondary); font-size: .85rem; line-height: 1.7; margin: 0;">{{ text }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Call to action -->
+<section class="section-padding bg-dark-luxury text-center">
+  <div class="container">
+    <div class="section-label">✦ VESPERA PRIVILEGE</div>
+    <h2 class="section-title" style="color:white; margin:1rem 0;">Desire an Unparalleled Stay?</h2>
+    <p style="color:var(--text-secondary); max-width: 550px; margin:0 auto 2rem;">
+      Book direct through our platform to receive complimentary suite upgrades, early check-in hours, and private lounge credentials.
+    </p>
+    <div class="d-flex justify-content-center gap-3">
+      <a href="{{ url_for('main.hotels') }}" class="btn btn-gold px-4 py-3">Book Accommodations</a>
+      <a href="{{ url_for('main.contact') }}" class="btn btn-outline-gold px-4 py-3">Contact Concierge</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

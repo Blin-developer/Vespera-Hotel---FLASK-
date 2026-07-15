@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}FAQs - The Vespera Collection{% endblock %}
+{% block meta_description %}Find answers to frequently asked questions about The Vespera Collection - reservations, payments, check-in, and private butler suites.{% endblock %}
+
+{% block content %}
+
+<!-- Header -->
+<section class="page-header" style="background: linear-gradient(rgba(7, 8, 11, 0.6), rgba(7, 8, 11, 0.8)), url('https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1600&h=700&q=80') center/cover no-repeat;">
+  <div class="container">
+    <div class="section-label" style="color: var(--gold);">✦ RESORT OPERATIONS</div>
+    <h1 class="page-header-title">Frequently Asked Questions</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb breadcrumb-luxury justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{{ url_for('main.home') }}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">FAQ</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- FAQ Accordion List -->
+<section class="section-padding bg-dark-luxury">
+  <div class="container" style="max-width: 850px;">
+    {% set categories = [
+      ('Reservations & Booking', 'bi-calendar-check', [
+        ('How do I confirm a reservation?', 'Simply select your destination, check availability for your check-in and check-out dates, select guests, and choose your preferred room or suite. Once payment is processed, you will receive an instant booking confirmation code and PDF invoice.'),
+        ('Can I modify my booking dates?', 'Yes, modifications can be placed up to 48 hours prior to arrival directly from your guest dashboard. For last-minute changes or custom needs, please contact our Guest Relations desk.'),
+        ('Is there a limit to how far in advance I can reserve?', 'Our system allows reservations to be placed up to 12 months in advance. We advise booking early to secure Presidential Suites during summer or peak travel intervals.')
+      ]),
+      ('Payments & Pricing Policy', 'bi-credit-card', [
+        ('What payment channels do you support?', 'We accept all major credit cards (Visa, Mastercard, Amex), PayPal transfers, and Cash payment upon check-in at the property lobby. All transactions are securely encrypted.'),
+        ('Are tourist taxes included in the total rate?', 'Yes, the rates displayed during reservation are transparent and inclusive of standard hotel taxes and service fees. The total rate is exactly what you pay.'),
+        ('What is the cancellation refund policy?', 'Reservations cancelled at least 48 hours in advance will receive a full refund to the original payment channel. Late cancellations are subject to a one-night fee.')
+      ]),
+      ('Services & Hotel Stay', 'bi-door-open', [
+        ('What are the check-in and check-out times?', 'Check-in begins at 3:00 PM (15:00) and check-out is set for 12:00 PM (noon). Early arrivals or late check-outs can be accommodated based on availability; please specify this in your booking requests.'),
+        ('Do all suite bookings include butler services?', 'Our Junior Suites and Presidential Suites include private butler services, priority reservations at our fine dining restaurants, and complimentary spa thermal pool entries.'),
+        ('Do you arrange private airport pick-ups?', 'Yes. Our private chauffeur service offers airport transfers in luxury vehicles (Rolls Royce and Mercedes). Please coordinate with our concierge team after placing your booking.')
+      ]),
+      ('Account & Profile Management', 'bi-person-circle', [
+        ('How do I download my invoice details?', 'Logged-in users can download their PDF invoices directly from the guest dashboard by expanding their booking history logs.'),
+        ('How can I edit my profile details?', 'Navigate to the Profile dashboard from the header dropdown menu. Select "Edit Profile" to update email, username details, or upload a new profile picture.')
+      ])
+    ] %}
+
+    {% for category, icon, faqs in categories %}
+    {% set category_index = loop.index %}
+    <div class="mb-5">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; border-radius: 50%; background: rgba(212, 175, 55, 0.1);">
+          <i class="bi {{ icon }} text-gold fs-5"></i>
+        </div>
+        <h3 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--text-primary); margin: 0; font-weight: 600;">{{ category }}</h3>
+      </div>
+      <div class="accordion" id="faq-{{ category_index }}">
+        {% for question, answer in faqs %}
+        <div class="accordion-item mb-2" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--border-radius) !important; overflow: hidden;">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#faq-{{ category_index }}-{{ loop.index }}"
+                    style="background: var(--bg-card); color: var(--text-primary); font-weight: 500; font-size: .925rem; box-shadow: none; border-radius: var(--border-radius); border: none;">
+              {{ question }}
+            </button>
+          </h2>
+          <div id="faq-{{ category_index }}-{{ loop.index }}" class="accordion-collapse collapse"
+               data-bs-parent="#faq-{{ category_index }}">
+            <div class="accordion-body" style="color: var(--text-secondary); font-size: .875rem; line-height: 1.8; background: var(--bg-card); border-top: 1px solid var(--border-color);">
+              {{ answer }}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+
+    <!-- FAQ CTA Box -->
+    <div class="card-glass p-4 text-center mt-5" style="border: 1px solid var(--border-color); border-radius: var(--border-radius-lg);">
+      <i class="bi bi-chat-heart text-gold fs-1 mb-3 d-block"></i>
+      <h4 style="color: var(--text-primary); font-family: var(--font-serif); margin-bottom: .5rem; font-weight: 500;">Still Have Inquiries?</h4>
+      <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: .9rem;">Our global guest relations desk is online 24/7 to resolve any questions.</p>
+      <a href="{{ url_for('main.contact') }}" class="btn btn-gold px-5 py-3">Message Concierge</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

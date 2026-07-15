@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}Fine Dining - The Vespera Collection{% endblock %}
+{% block meta_description %}Savour culinary masterpieces at The Vespera Collection's Michelin-starred restaurants. Relish seasonal gastronomy menus and private sommelier vaults.{% endblock %}
+
+{% block content %}
+
+<!-- Hero Banner -->
+<section style="padding-top:0; position:relative; height:70vh; min-height:500px; display:flex; align-items:flex-end; overflow:hidden;">
+  <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&h=900&q=90"
+       alt="Vespera Fine Dining Cuisine" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+  <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(7,8,11,0.95) 0%, rgba(7,8,11,0.4) 60%, transparent 100%);"></div>
+  <div class="container" style="position:relative; z-index:1; padding-bottom:4rem;">
+    <div class="section-label" style="color:var(--gold-light);">✦ CULINARY EXCELLENCE</div>
+    <h1 style="font-family:var(--font-serif); font-size:3.25rem; color:white; margin:.5rem 0 1rem; line-height:1.2; font-weight: 300;">
+      Dine Like <span style="color:var(--gold); font-style: italic;">Royalty</span>
+    </h1>
+    <p style="color:rgba(255,255,255,.8); max-width:550px; line-height:1.8; margin:0;">
+      Experience Michelin-starred dining across our flagship properties, featuring seasonal gastronomy, private reserve sommelier vaults, and candlelight seating.
+    </p>
+  </div>
+</section>
+
+<!-- Concept Philosophy -->
+<section class="section-padding bg-dark-luxury">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <div class="section-label">✦ OUR PHILOSOPHY</div>
+        <h2 style="font-family:var(--font-serif); font-size:2.5rem; color:var(--text-primary); margin:1rem 0 1.25rem; font-weight: 300;">
+          Where Taste Meets <span style="color:var(--gold); font-style: italic;">Artistry</span>
+        </h2>
+        <p style="color:var(--text-secondary); line-height:1.9; margin-bottom: 1.5rem;">
+          Led by internationally acclaimed chefs, our dining rooms present organic, farm-to-table ingredients sourced directly from micro-farms in the surrounding valleys. Every dish is a classical canvas, retold with progressive culinary technique.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          {% for tag in ['Farm-to-Table', '2 Michelin Stars', 'Exclusive Wine Pairing', 'Private Attendant Vaults', 'Seasonal Truffles'] %}
+          <span class="amenity-tag" style="font-size: 0.7rem;">{{ tag }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-3">
+          <div class="col-8">
+            <div style="border-radius:var(--border-radius-lg); overflow:hidden; height:280px; border: 1px solid var(--border-color);">
+              <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=600&h=400&q=80" alt="Cuisine Interior" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+          </div>
+          <div class="col-4">
+            <div style="border-radius:var(--border-radius-lg); overflow:hidden; height:280px; border: 1px solid var(--border-color);">
+              <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=300&h=400&q=80" alt="Gourmet Wine Glass" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Menu Highlights Grid -->
+<section class="section-padding" style="background:var(--bg-secondary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">✦ SIGNATURE COMPOSITIONS</div>
+      <h2 class="section-title">Menu <span>Highlights</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    
+    <div class="row g-4">
+      {% set dishes = [
+        ('Starters', [('Beluga Caviar Blini', '$85', 'Served with local crème fraîche, chives, and vintage champagne gelée'),
+                      ('Alba White Truffle Burrata', '$54', 'Heritage baby tomatoes, shave white truffles, 25-year aged balsamic'),
+                      ('Pan-Seared Foie Gras', '$78', 'Sweet brioche crust, organic plum compote, Sauternes reduction')]),
+        ('Mains', [('A5 Wagyu Beef Fillet', '$165', 'Charcoal-seared Japanese A5 Wagyu, truffle reduction, velvet parsnip purée'),
+                   ('Atlantic Lobster Thermidor', '$135', 'Maine lobster tail, classic Thermidor cognac cream, chervil garnish'),
+                   ('Glazed Duck à l\'Orange', '$98', 'Crisp seared duck breast, blood orange gastrique, confit leg croquette')]),
+        ('Desserts', [('Valrhona Chocolate Orb', '$45', 'Dark chocolate dome melted tableside with hot butterscotch reduction'),
+                      ('Grand Vanilla Bean Soufflé', '$40', 'Baked classic French soufflé, Madagascan vanilla pods, sweet crème anglaise'),
+                      ('European Cheese Board', '$58', 'Curated select raw milk cheeses, honeycomb extracts, walnut date loaf')])
+      ] %}
+      {% for category, items in dishes %}
+      <div class="col-lg-4">
+        <div class="card-glass p-4 h-100" style="border: 1px solid var(--border-color); border-radius: var(--border-radius-lg);">
+          <h4 style="color:var(--gold); font-family:var(--font-serif); margin-bottom:1.5rem; padding-bottom:.75rem; border-bottom:1px solid var(--border-color); font-weight: 600;">
+            {{ category }}
+          </h4>
+          {% for name, price, desc in items %}
+          <div class="mb-4">
+            <div class="d-flex justify-content-between align-items-start mb-1">
+              <span style="color:var(--text-primary); font-weight:600; font-size:.9rem;">{{ name }}</span>
+              <span style="color:var(--gold); font-weight:700; font-size:.95rem; white-space:nowrap; margin-left:.5rem;">{{ price }}</span>
+            </div>
+            <p style="color:var(--text-secondary); font-size:.8rem; margin:0; line-height:1.6;">{{ desc }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Private Dining Reservations -->
+<section class="section-padding bg-dark-luxury">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <div style="border-radius:var(--border-radius-lg); overflow:hidden; aspect-ratio:4/3; border: 1px solid var(--border-color);">
+          <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=800&h=600&q=80"
+               alt="Vespera Private Table Dining Room" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="section-label">✦ SOVEREIGN DINING</div>
+        <h2 style="font-family:var(--font-serif); font-size:2.5rem; color:var(--text-primary); margin:1rem 0 1.25rem; font-weight: 300;">
+          Private Salon & <span style="color:var(--gold); font-style: italic;">Wine Vaults</span>
+        </h2>
+        <p style="color:var(--text-secondary); line-height:1.9; margin-bottom:1.5rem;">
+          Host private family gatherings or custom tasting events inside our sound-isolated wine vault chambers. Our team will tailor the visual table aesthetics, acoustic channels, and menu selections to match your occasion.
+        </p>
+        <div class="row g-3 mb-4">
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2" style="color:var(--text-secondary); font-size:.85rem;">
+              <i class="bi bi-people text-gold"></i> Seating: 2 to 30 guests
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2" style="color:var(--text-secondary); font-size:.85rem;">
+              <i class="bi bi-clock text-gold"></i> Open Daily: 6 PM - 11 PM
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2" style="color:var(--text-secondary); font-size:.85rem;">
+              <i class="bi bi-shield-check text-gold"></i> Closed Door Security
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="d-flex align-items-center gap-2" style="color:var(--text-secondary); font-size:.85rem;">
+              <i class="bi bi-telephone text-gold"></i> Priority Table booking
+            </div>
+          </div>
+        </div>
+        <a href="{{ url_for('main.contact') }}" class="btn btn-gold px-4 py-3">
+          <i class="bi bi-calendar-plus me-2"></i>Book Table Reserve
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

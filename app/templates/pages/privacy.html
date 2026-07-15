@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy{% endblock %}
+{% block meta_description %}Read Luxury Hotels Group's Privacy Policy to understand how we collect, use, and protect your personal information.{% endblock %}
+
+{% block content %}
+<section style="padding-top:140px;padding-bottom:60px;background:var(--bg-primary);">
+  <div class="container text-center">
+    <div class="section-label">✦ LEGAL</div>
+    <h1 class="section-title">Privacy <span>Policy</span></h1>
+    <div class="section-divider"></div>
+    <p style="color:var(--text-secondary);">Last updated: July 1, 2026</p>
+  </div>
+</section>
+
+<section class="section-padding" style="background:var(--bg-secondary);">
+  <div class="container" style="max-width:860px;">
+    <div class="card-luxury p-4 p-md-5">
+      {% set sections = [
+        ('1. Information We Collect', 'We collect information you provide directly to us, such as when you create an account, make a reservation, or contact us. This includes: full name and email address; billing information (processed securely and never stored on our servers); reservation preferences and booking history; communications with our team; and optional profile information such as profile photographs.'),
+        ('2. How We Use Your Information', 'We use collected information to: process and manage reservations; communicate booking confirmations, updates, and invoices; provide customer support and respond to enquiries; improve our platform and personalize your experience; send promotional communications (only with your explicit consent); comply with legal obligations and prevent fraud.'),
+        ('3. Information Sharing', 'We do not sell, trade, or rent your personal information to third parties. We may share information with: hotel partners exclusively to fulfil your reservations; payment processors (Stripe, PayPal) operating under strict data security standards; service providers who assist in operating our platform under confidentiality agreements; legal authorities when required by law.'),
+        ('4. Data Security', 'We implement industry-standard security measures including 256-bit SSL encryption, PCI-DSS compliant payment handling, regular security audits, and access controls. No data transmission over the internet is guaranteed 100% secure; however, we use commercially reasonable measures to protect your information.'),
+        ('5. Cookies & Tracking', 'We use cookies to maintain your session, remember preferences (such as dark mode and language), and analyse platform usage through anonymized analytics. You may configure your browser to refuse cookies, though some platform features may not function correctly as a result.'),
+        ('6. Your Rights', 'You have the right to: access a copy of your personal data; correct inaccurate data; request deletion of your account and associated data; withdraw consent for marketing communications at any time; lodge a complaint with your local data protection authority.'),
+        ('7. Data Retention', 'We retain personal data for as long as your account is active or as required to provide services. Reservation records are retained for 7 years for accounting and legal compliance. You may request account deletion at any time via your profile settings.'),
+        ('8. Children\'s Privacy', 'Our platform is not directed to individuals under 18 years of age. We do not knowingly collect personal information from children. If you believe a child has provided us with personal information, please contact us immediately.'),
+        ('9. Changes to This Policy', 'We may update this Privacy Policy periodically. We will notify you of significant changes via email or a prominent notice on our platform. Your continued use of our services following notification constitutes acceptance of the updated policy.'),
+        ('10. Contact Us', 'For privacy-related enquiries or to exercise your rights, contact our Data Protection Officer at: privacy@luxuryhotels.com or write to: Data Protection Officer, Luxury Hotels Group, 150 Park Avenue, New York, NY 10017, USA.'),
+      ] %}
+      {% for title, text in sections %}
+      <div class="mb-4 pb-4 {% if not loop.last %}border-bottom{% endif %}" style="border-color:var(--border-color) !important;">
+        <h4 style="font-family:var(--font-serif);color:var(--gold);margin-bottom:.75rem;font-size:1.1rem;">{{ title }}</h4>
+        <p style="color:var(--text-secondary);line-height:1.9;margin:0;">{{ text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

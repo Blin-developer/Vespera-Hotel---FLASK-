@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Internal Server Error{% endblock %}
+
+{% block content %}
+<div style="background:var(--bg-secondary); min-height:100vh; display:flex; align-items:center; justify-content:center; padding-top:100px;">
+  <div class="container text-center">
+    <div style="font-size: 6rem; color:var(--gold); font-family:var(--font-serif); font-weight:800; line-height:1; margin-bottom:1.5rem;">500</div>
+    <h1 style="font-family:var(--font-serif); color:var(--text-primary); font-size:2rem; margin-bottom:1rem;">Internal Server Error</h1>
+    <p style="color:var(--text-secondary); max-width:480px; margin:0 auto 2rem; line-height:1.8;">
+      An unexpected error occurred on our servers. We have been notified and are working to resolve the issue as quickly as possible.
+    </p>
+    <div class="d-flex justify-content-center gap-3">
+      <a href="{{ url_for('main.home') }}" class="btn btn-gold px-4 py-2"><i class="bi bi-house me-2"></i>Go Home</a>
+      <a href="{{ url_for('main.contact') }}" class="btn btn-outline-gold px-4 py-2"><i class="bi bi-envelope me-2"></i>Contact Support</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

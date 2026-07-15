@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Infinity Pool & Cabanas{% endblock %}
+{% block meta_description %}Dive into The Vespera Collection's heated infinity pools, complete with private luxury cabanas, custom mixology, and breathtaking sunset decks.{% endblock %}
+
+{% block content %}
+
+<!-- Header -->
+<section class="page-header" style="background: linear-gradient(rgba(7, 8, 11, 0.6), rgba(7, 8, 11, 0.8)), url('https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1600&h=700&q=80') center/cover no-repeat;">
+  <div class="container">
+    <div class="section-label" style="color: var(--gold);">✦ AZURE AQUATICS</div>
+    <h1 class="page-header-title">Infinity Pool & Decks</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb breadcrumb-luxury justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{{ url_for('main.home') }}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Infinity Pool</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- Overview -->
+<section class="section-padding bg-dark-luxury">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 order-lg-2">
+        <div class="section-label">✦ CLOUD ELEVATION</div>
+        <h2 class="section-title" style="font-family: var(--font-serif); font-size: 2.5rem;">Where the Water <br><span>Meets the Sky</span></h2>
+        <p style="color:var(--text-secondary); line-height: 1.8; margin-top: 1.5rem;">
+          Suspend your senses suspended high above the ground. Our infinity pools are architectural marvels, structured to blend seamlessly with the natural horizon line—whether looking over historic European roof tiles or the crystalline Aegean sea.
+        </p>
+        <p style="color:var(--text-secondary); line-height: 1.8;">
+          Heated to a constant, perfect 28°C (82°F) year-round, they offer a tranquil swim in the morning mist, or a premium sunset lounge session with customizable cocktail orders delivered directly to your sun bed.
+        </p>
+        <div class="row g-4 mt-2">
+          <div class="col-6">
+            <h5 class="text-gold" style="font-family: var(--font-serif);">Private Cabanas</h5>
+            <p style="color:var(--text-secondary); font-size:.85rem;">Includes private mini bar, sunscreen selection, and dedicated butler call buttons.</p>
+          </div>
+          <div class="col-6">
+            <h5 class="text-gold" style="font-family: var(--font-serif);">Sunset Mixology</h5>
+            <p style="color:var(--text-secondary); font-size:.85rem;">Artisanal gins, local infusions, and cold-pressed botanical nectars.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 order-lg-1">
+        <div class="position-relative">
+          <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&h=600&q=80" alt="Vespera Pool Beds" class="img-fluid rounded-lg shadow-lg border border-gold" style="border-radius: var(--border-radius-lg); transform: rotate(-1deg);">
+          <div style="position: absolute; bottom:-20px; right:-20px; width:150px; height:150px; border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold); z-index: -1;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Amenities Grid -->
+<section class="section-padding" style="background: var(--bg-secondary);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">✦ CABANA RETREATS</div>
+      <h2 class="section-title">The Deck <span>Experience</span></h2>
+      <div class="section-divider"></div>
+      <p style="color:var(--text-secondary); max-width: 500px; margin:0 auto;">Reserve a private poolside enclave for the ultimate luxury day retreat.</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Card 1 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="hotel-card">
+          <div class="hotel-card-img" style="height: 250px;">
+            <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&h=530&q=80" alt="Signature Cabana">
+            <div class="hotel-card-badge">Reserve</div>
+          </div>
+          <div class="hotel-card-body">
+            <h4 style="font-family: var(--font-serif); font-weight:700;" class="text-gold">Presidential Pool Cabana</h4>
+            <p style="color:var(--text-secondary); font-size:.85rem; min-height: 70px;">
+              Equipped with deep leather daybeds, Bluetooth sound bar, loaded snack humidor, and dedicated service attendant.
+            </p>
+            <div class="d-flex justify-content-between align-items-center mt-3 pt-2" style="border-top:1px solid var(--border-color)">
+              <span class="text-gold fw-bold" style="font-family: var(--font-serif); font-size: 1.25rem;">$150 <small style="font-size: .75rem; color:var(--text-secondary)">/ half day</small></span>
+              <a href="{{ url_for('main.contact') }}" class="btn btn-gold btn-sm">Reserve</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="hotel-card">
+          <div class="hotel-card-img" style="height: 250px;">
+            <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=800&h=530&q=80" alt="Mixology">
+            <div class="hotel-card-badge">Cocktail Menu</div>
+          </div>
+          <div class="hotel-card-body">
+            <h4 style="font-family: var(--font-serif); font-weight:700;" class="text-gold">Poolside Mixology Lounge</h4>
+            <p style="color:var(--text-secondary); font-size:.85rem; min-height: 70px;">
+              Bespoke cocktail compositions mixed tableside. Savour hand-squeezed citrus and premium spirits right by the pool edge.
+            </p>
+            <div class="d-flex justify-content-between align-items-center mt-3 pt-2" style="border-top:1px solid var(--border-color)">
+              <span class="text-gold" style="font-size: .8rem; color:var(--text-secondary)">Hours: 10:00 AM - 11:00 PM</span>
+              <a href="{{ url_for('main.restaurant') }}" class="btn btn-gold btn-sm">View Menu</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="hotel-card">
+          <div class="hotel-card-img" style="height: 250px;">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&h=530&q=80" alt="Sunset Swim">
+            <div class="hotel-card-badge">Twilight Session</div>
+          </div>
+          <div class="hotel-card-body">
+            <h4 style="font-family: var(--font-serif); font-weight:700;" class="text-gold">Twilight Swim & Jazz</h4>
+            <p style="color:var(--text-secondary); font-size:.85rem; min-height: 70px;">
+              Indulge in night swimming under soft underwater glow and gentle jazz melodies. Starlight skies complete this celestial setting.
+            </p>
+            <div class="d-flex justify-content-between align-items-center mt-3 pt-2" style="border-top:1px solid var(--border-color)">
+              <span class="text-gold" style="font-size: .8rem; color:var(--text-secondary)">Every Friday & Saturday</span>
+              <a href="{{ url_for('main.contact') }}" class="btn btn-gold btn-sm">Enquire</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call to action -->
+<section class="section-padding bg-dark-luxury text-center">
+  <div class="container">
+    <div class="section-label">✦ VESPERA HORIZON</div>
+    <h2 class="section-title" style="color:white; margin:1rem 0;">Ready to Dip into Serenity?</h2>
+    <p style="color:var(--text-secondary); max-width: 550px; margin: 0 auto 2.5rem;">
+      Infinity pool access is granted to all registered lodging guests. Cabana bookings should be placed at least 24 hours in advance.
+    </p>
+    <div class="d-flex justify-content-center gap-3">
+      <a href="{{ url_for('main.rooms') }}" class="btn btn-gold px-4 py-3">Book Your Stay</a>
+      <a href="{{ url_for('main.contact') }}" class="btn btn-outline-gold px-4 py-3">Contact Guest Relations</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

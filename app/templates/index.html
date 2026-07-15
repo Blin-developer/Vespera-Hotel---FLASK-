@@ -1,0 +1,345 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome to The Vespera Collection{% endblock %}
+{% block meta_description %}The Vespera Collection - Experience luxury beyond compare. Discover 5-star hotels, premium suites, spa treatments, and bespoke services worldwide.{% endblock %}
+
+{% block content %}
+
+<!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+<section class="hero-section" style="min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+  <!-- Premium background styling with dark overlay -->
+  <div class="hero-bg" style="position: absolute; inset:0; background: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; filter: brightness(0.35); transform: scale(1.05); animation: heroZoom 18s ease-in-out infinite alternate;"></div>
+  
+  <div class="container" style="position: relative; z-index: 2; padding-top: 120px; padding-bottom: 80px;">
+    <div class="hero-content text-center">
+      <div class="hero-badge" style="display: inline-block; background: rgba(212, 175, 55, 0.15); border: 1px solid rgba(212, 175, 55, 0.4); color: var(--gold-light); padding: 0.4rem 1.5rem; border-radius: 2rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1.5rem; backdrop-filter: blur(10px);">
+        ✦ World-Class 5-Star Hotel Collection
+      </div>
+      <h1 class="hero-title" style="font-family: var(--font-serif); font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 300; line-height: 1.2; margin-bottom: 1.5rem; color: white;">
+        Experience Luxury<br><span style="color:var(--gold); font-style: italic;">Beyond Compare</span>
+      </h1>
+      <p class="hero-subtitle" style="font-size: clamp(1rem, 1.8vw, 1.25rem); color: rgba(243, 244, 246, 0.85); max-width: 620px; margin: 0 auto 3rem; font-weight: 300; line-height: 1.6;">
+        Immerse yourself in our premium properties, exquisite Michelin-starred cuisine, and serene spa sanctuaries designed for ultimate tranquility.
+      </p>
+
+      <!-- Search Box (Glassmorphism) -->
+      <div class="hero-search-box card-glass" style="max-width: 950px; margin: 0 auto; padding: 2rem; border-radius: var(--border-radius-lg); border: 1px solid var(--border-color); backdrop-filter: blur(20px); text-align: left;">
+        <form action="{{ url_for('main.rooms') }}" method="get" id="hero-search-form">
+          <div class="row g-3 align-items-end">
+            <!-- Hotel Select -->
+            <div class="col-lg-3 col-md-6">
+              <label class="form-label text-gold" style="font-size: 0.7rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.5rem;"><i class="bi bi-geo-alt me-1"></i>Destination</label>
+              <select name="hotel_id" class="form-control form-control-luxury" style="background:var(--bg-primary); border-color:var(--border-color);">
+                <option value="">Select Destination...</option>
+                {% for hotel in hotels %}
+                <option value="{{ hotel.id }}">{{ hotel.name }} ({{ hotel.city }})</option>
+                {% endfor %}
+              </select>
+            </div>
+            <!-- Check in -->
+            <div class="col-lg-3 col-md-6">
+              <label class="form-label text-gold" style="font-size: 0.7rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.5rem;"><i class="bi bi-calendar-check me-1"></i>Check-In</label>
+              <input type="date" name="check_in" id="check_in" class="form-control form-control-luxury">
+            </div>
+            <!-- Check out -->
+            <div class="col-lg-3 col-md-6">
+              <label class="form-label text-gold" style="font-size: 0.7rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.5rem;"><i class="bi bi-calendar-x me-1"></i>Check-Out</label>
+              <input type="date" name="check_out" id="check_out" class="form-control form-control-luxury">
+            </div>
+            <!-- Guests -->
+            <div class="col-lg-3 col-md-6">
+              <label class="form-label text-gold" style="font-size: 0.7rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.5rem;"><i class="bi bi-people me-1"></i>Guests</label>
+              <input type="number" name="guests" class="form-control form-control-luxury" value="1" min="1" max="10">
+            </div>
+            <!-- Search Button -->
+            <div class="col-12 mt-4">
+              <button type="submit" class="btn btn-gold w-100 py-3 fs-5" style="border-radius: var(--border-radius); font-family: var(--font-serif); letter-spacing: 1px; font-weight: 500;">
+                Check Room Availability <i class="bi bi-arrow-right ms-2"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURED HOTELS / DESTINATIONS
+     ============================================================ -->
+<section class="section-padding bg-dark-luxury">
+  <div class="container">
+    
+    <div class="section-header">
+      <div class="section-label">✦ THE COLLECTION</div>
+      <h2 class="section-title">Luxury <span>Destinations</span></h2>
+      <div class="section-divider"></div>
+      <p style="color:var(--text-secondary); max-width:560px; margin:0 auto;">
+        From historic European palazzos to cliffside island retreats, explore the flagship properties of The Vespera Collection.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      {% for hotel in hotels %}
+      <div class="col-lg-4 col-md-6 fade-in-up" style="animation-delay:{{ loop.index0 * 0.1 }}s">
+        <div class="hotel-card">
+          <div class="hotel-card-img">
+            <img src="{{ hotel.image_url if hotel.image_url.startswith('http') else url_for('static', filename='uploads/hotels/' ~ hotel.image_url) }}"
+                 alt="{{ hotel.name }}" loading="lazy">
+            <div class="hotel-card-badge">5-Star Elite</div>
+            <div class="hotel-card-rating">
+              <i class="bi bi-star-fill"></i> {{ "%.1f"|format(hotel.rating) }}
+            </div>
+          </div>
+          <div class="hotel-card-body d-flex flex-column" style="min-height: 250px;">
+            <h3 class="hotel-card-title">{{ hotel.name }}</h3>
+            <div class="hotel-card-location">
+              <i class="bi bi-geo-alt text-gold"></i>
+              {{ hotel.city }}, {{ hotel.country }}
+            </div>
+            <p style="color:var(--text-secondary); font-size:.85rem; margin-bottom:1.5rem; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; line-height: 1.7;">
+              {{ hotel.description }}
+            </p>
+            <div class="d-flex align-items-center justify-content-between mt-auto pt-3" style="border-top:1px solid var(--border-color)">
+              <div>
+                <div style="color:var(--text-secondary); font-size:.65rem; text-transform:uppercase; letter-spacing:.5px; margin-bottom:2px;">Suites starting from</div>
+                <div class="hotel-card-price" style="font-size: 1.3rem;">
+                  ${{ "%.0f"|format(hotel.room_types[0].price_per_night if hotel.room_types else 350) }}
+                  <small>/ night</small>
+                </div>
+              </div>
+              <a href="{{ url_for('main.hotel_detail', hotel_id=hotel.id) }}" class="btn btn-gold btn-sm">
+                Explore Property
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="{{ url_for('main.hotels') }}" class="btn btn-outline-gold px-5 py-3">
+        View All Destinations <i class="bi bi-arrow-right ms-2"></i>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     STATISTICS (Counters)
+     ============================================================ -->
+<section class="stats-section" style="border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-6 col-lg-3">
+        <div class="stat-item">
+          <div class="stat-number" data-count="6" data-suffix="">6</div>
+          <div class="stat-label">Luxury Hotels</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-item">
+          <div class="stat-number" data-count="18" data-suffix="+">18+</div>
+          <div class="stat-label">Unique Suites</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-item">
+          <div class="stat-number" data-count="98" data-suffix="%">98%</div>
+          <div class="stat-label">Guest Satisfaction</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-item">
+          <div class="stat-number" data-count="32" data-suffix="">32</div>
+          <div class="stat-label">Awards Won</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     POPULAR ACCOMMODATIONS
+     ============================================================ -->
+<section class="section-padding" style="background:var(--bg-secondary);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">✦ EXQUISITE RETREATS</div>
+      <h2 class="section-title">Rooms & <span>Suites</span></h2>
+      <div class="section-divider"></div>
+      <p style="color:var(--text-secondary); max-width:560px; margin:0 auto;">
+        Indulge in our beautifully designed guest rooms and expansive multi-room presidential suites.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      {% for rt in room_types %}
+      <div class="col-lg-4 col-md-6 fade-in-up" style="animation-delay:{{ loop.index0 * 0.1 }}s">
+        <div class="hotel-card">
+          <div class="hotel-card-img">
+            <img src="{{ rt.image_url if rt.image_url.startswith('http') else url_for('static', filename='uploads/rooms/' ~ rt.image_url) }}"
+                 alt="{{ rt.name }}" loading="lazy">
+            <div class="hotel-card-badge">{{ rt.hotel.name }}</div>
+            <div class="hotel-card-rating">
+              <i class="bi bi-people-fill"></i> Capacity: {{ rt.capacity }}
+            </div>
+          </div>
+          <div class="hotel-card-body d-flex flex-column" style="min-height: 220px;">
+            <h3 class="hotel-card-title">{{ rt.name }}</h3>
+            <div class="hotel-card-location" style="font-size: .8rem;">
+              <i class="bi bi-building text-gold"></i>
+              {{ rt.hotel.city }}, {{ rt.hotel.country }}
+            </div>
+            {% if rt.amenities %}
+            <div class="amenity-tags mb-3">
+              {% for amenity in rt.amenities.split(',')[:3] %}
+              <span class="amenity-tag" style="font-size: 0.65rem;">{{ amenity.strip() }}</span>
+              {% endfor %}
+            </div>
+            {% endif %}
+            <div class="d-flex align-items-center justify-content-between mt-auto pt-2" style="border-top:1px solid var(--border-color)">
+              <div class="hotel-card-price">
+                ${{ "%.0f"|format(rt.price_per_night) }} <small>/ night</small>
+              </div>
+              <a href="{{ url_for('main.room_detail', room_type_id=rt.id) }}" class="btn btn-gold btn-sm">
+                Reserve Room
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="{{ url_for('main.rooms') }}" class="btn btn-outline-gold px-5 py-3">
+        Browse All Accommodations <i class="bi bi-arrow-right ms-2"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EXPERIENCES TEASER
+     ============================================================ -->
+<section class="section-padding bg-dark-luxury">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="section-label">✦ THE RESORT EXPERIENCE</div>
+        <h2 class="section-title" style="font-family: var(--font-serif); font-size: 2.8rem; font-weight: 300;">World-Class Amenities<br><span>At Your Service</span></h2>
+        <div class="section-divider" style="margin: 1.5rem 0;"></div>
+        <p style="color:var(--text-secondary); line-height:1.8; margin-bottom: 1.5rem;">
+          The Vespera Collection is committed to staging complete vacation stays. From heated infinity pool basins suspended over caldera cliffs to sound-insulated wellness spa thermal chambers, every detail is engineered to soothe.
+        </p>
+        <p style="color:var(--text-secondary); line-height:1.8; margin-bottom: 2.5rem;">
+          Our Michelin-rated restaurants feature custom tasting menus prepared by award-winning chefs, showcasing organic ingredients selected from regional valleys.
+        </p>
+        <div class="d-flex gap-3">
+          <a href="{{ url_for('main.restaurant') }}" class="btn btn-gold px-4 py-3">Fine Dining</a>
+          <a href="{{ url_for('main.spa') }}" class="btn btn-outline-gold px-4 py-3">Spa Sanctuary</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-6">
+            <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=400&h=550&q=80" alt="Vespera Restaurant dining" class="img-fluid rounded-lg shadow-lg border border-gold" style="border-radius: var(--border-radius-lg);">
+          </div>
+          <div class="col-6" style="margin-top: 30px;">
+            <img src="https://images.unsplash.com/photo-1573052905904-34ad8c27f0cc?auto=format&fit=crop&w=400&h=550&q=80" alt="Vespera Infinity pool" class="img-fluid rounded-lg shadow-lg border border-gold" style="border-radius: var(--border-radius-lg);">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     REVIEWS
+     ============================================================ -->
+{% if reviews %}
+<section class="section-padding" style="background:var(--bg-secondary);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">✦ GUEST ESSAYS</div>
+      <h2 class="section-title">What Our <span>Guests Say</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="row g-4">
+      {% for review in reviews %}
+      <div class="col-lg-4 col-md-6 fade-in-up">
+        <div class="review-card">
+          <div class="review-stars">
+            {% for i in range(review.rating) %}★{% endfor %}{% for i in range(5 - review.rating) %}☆{% endfor %}
+          </div>
+          <p class="review-text" style="font-size: .95rem; line-height: 1.8; color: var(--text-secondary);">
+            "{{ review.comment }}"
+          </p>
+          <div class="d-flex align-items-center gap-2 mt-4">
+            <img src="https://ui-avatars.com/api/?name={{ review.user.username }}&background=d4af37&color=07080b&bold=true&size=40"
+                 class="rounded-circle" width="40" height="40" alt="{{ review.user.username }}">
+            <div>
+              <div class="review-author" style="font-family: var(--font-serif); font-size: 1rem; font-weight:600; color:var(--gold);">{{ review.user.username }}</div>
+              <div style="color:var(--text-secondary); font-size:.75rem;">Verified Guest at {{ review.hotel.name }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ============================================================
+     NEWSLETTER
+     ============================================================ -->
+<section class="newsletter-section" style="border-top: 1px solid var(--border-color);">
+  <div class="container">
+    <div class="section-label" style="color:var(--gold)">✦ STAY INFORMED</div>
+    <h2 class="section-title" style="color:white; margin:1rem 0;">Subscribe to Our Private Circular</h2>
+    <p style="color:var(--text-secondary); margin-bottom:2.5rem; max-width:480px; margin-left:auto; margin-right:auto;">
+      Stay informed of seasonal collection events, exclusive rate windows, and direct booking benefits.
+    </p>
+    <form id="newsletter-form">
+      <div class="newsletter-input-group" style="border: 1px solid var(--border-color); border-radius: var(--border-radius);">
+        <input type="email" class="newsletter-input" placeholder="Enter your email address..." required>
+        <button class="btn-gold btn px-4 py-3" type="submit">
+          Subscribe <i class="bi bi-send ms-2"></i>
+        </button>
+      </div>
+    </form>
+    <p style="color:var(--text-secondary); font-size:.7rem; margin-top:1.5rem; opacity: 0.6;">
+      We protect your data privacy. Unsubscribe at any time.
+    </p>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Set min dates for hero search form
+document.addEventListener('DOMContentLoaded', function() {
+  const today = new Date().toISOString().split('T')[0];
+  const checkIn = document.getElementById('check_in');
+  const checkOut = document.getElementById('check_out');
+  if (checkIn) { checkIn.min = today; checkIn.value = today; }
+  if (checkOut) {
+    // Default to tomorrow
+    const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+    checkOut.min = today;
+    checkOut.value = tomorrow.toISOString().split('T')[0];
+  }
+  if (checkIn) {
+    checkIn.addEventListener('change', function() { if (checkOut) checkOut.min = this.value; });
+  }
+});
+</script>
+{% endblock %}

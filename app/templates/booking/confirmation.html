@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block title %}Booking Confirmed - {{ hotel.name }}{% endblock %}
+
+{% block content %}
+<div style="background:var(--bg-secondary); min-height:100vh; padding-top:100px;">
+  <div class="container py-5" style="max-width:800px;">
+
+    <!-- Progress Steps -->
+    <div class="d-flex align-items-center justify-content-center gap-0 mb-5">
+      <div class="d-flex flex-column align-items-center">
+        <div style="width:36px; height:36px; border-radius:50%; background:rgba(212,175,55,0.15); border:1px solid var(--gold); display:flex; align-items:center; justify-content:center;">
+          <i class="bi bi-check text-gold fw-bold"></i>
+        </div>
+        <small style="color:var(--gold); font-size:.7rem; margin-top:.25rem; font-weight:600; text-transform: uppercase; letter-spacing: 0.5px;">Details</small>
+      </div>
+      <div style="flex:1; height:2px; background:var(--gold); max-width:100px; margin:0 .5rem; margin-bottom:1.25rem;"></div>
+      <div class="d-flex flex-column align-items-center">
+        <div style="width:36px; height:36px; border-radius:50%; background:rgba(212,175,55,0.15); border:1px solid var(--gold); display:flex; align-items:center; justify-content:center;">
+          <i class="bi bi-check text-gold fw-bold"></i>
+        </div>
+        <small style="color:var(--gold); font-size:.7rem; margin-top:.25rem; font-weight:600; text-transform: uppercase; letter-spacing: 0.5px;">Payment</small>
+      </div>
+      <div style="flex:1; height:2px; background:var(--gold); max-width:100px; margin:0 .5rem; margin-bottom:1.25rem;"></div>
+      <div class="d-flex flex-column align-items-center">
+        <div style="width:36px; height:36px; border-radius:50%; background:var(--gold-gradient); display:flex; align-items:center; justify-content:center;">
+          <i class="bi bi-check-lg fw-bold" style="color:var(--dark);"></i>
+        </div>
+        <small style="color:var(--gold); font-size:.7rem; margin-top:.25rem; font-weight:600; text-transform: uppercase; letter-spacing: 0.5px;">Confirmed!</small>
+      </div>
+    </div>
+
+    <!-- Success Header -->
+    <div class="text-center mb-5">
+      <div class="confirmation-icon">
+        <i class="bi bi-check-lg" style="color: var(--success); font-size: 2rem;"></i>
+      </div>
+      <h1 style="font-family:var(--font-serif); font-size:2.25rem; color:var(--text-primary); margin-bottom:.5rem; font-weight: 300;">
+        Reservation Confirmed
+      </h1>
+      <p style="color:var(--text-secondary); max-width:480px; margin:0 auto; font-size: .95rem;">
+        Your luxury accommodation at <strong style="color:var(--gold);">{{ hotel.name }}</strong> is officially booked. An email confirmation has been logged to your guest dashboard.
+      </p>
+    </div>
+
+    <!-- Confirmation Receipt Card -->
+    <div class="card-glass p-4 p-md-5 mb-4" style="border: 1px solid var(--border-color); border-radius: var(--border-radius-lg);">
+      <!-- Booking Reference -->
+      <div class="text-center mb-4 pb-4" style="border-bottom:1px solid var(--border-color);">
+        <div style="color:var(--text-secondary); font-size:.75rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:.5rem;">Booking Reference Code</div>
+        <div style="font-size:2rem; font-weight:300; color:var(--gold); font-family:var(--font-serif); letter-spacing:3px;">
+          {{ hotel.name }}
+        </div>
+        {% if payment %}
+        <div style="color:var(--text-secondary); font-size:.8rem; margin-top:.5rem;">
+          Transaction ID: <span style="color: var(--text-primary);">{{ payment.transaction_id }}</span>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Room & Hotel Details -->
+      <div class="row g-4 mb-4 pb-4" style="border-bottom:1px solid var(--border-color);">
+        <div class="col-md-6">
+          <div style="color:var(--text-secondary); font-size:.75rem; text-transform:uppercase; letter-spacing:.5px; margin-bottom:.5rem;">Accommodation Detail</div>
+          <div style="font-weight:600; color:var(--text-primary); margin-bottom:.25rem; font-family: var(--font-serif); font-size: 1.15rem;">{{ room_type.name }}</div>
+          <div style="color:var(--text-secondary); font-size:.875rem; margin-bottom: 2px;">
+            <i class="bi bi-building text-gold me-1"></i>{{ hotel.name }}
+          </div>
+          <div style="color:var(--text-secondary); font-size:.875rem; margin-bottom: 2px;">
+            <i class="bi bi-geo-alt text-gold me-1"></i>{{ hotel.city }}, {{ hotel.country }}
+          </div>
+          <div style="color:var(--text-secondary); font-size:.875rem;">
+            <i class="bi bi-door-open text-gold me-1"></i>Allocated Room: {{ room.room_number }}
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div style="color:var(--text-secondary); font-size:.75rem; text-transform:uppercase; letter-spacing:.5px; margin-bottom:.5rem;">Stay Duration</div>
+          <div class="row g-2">
+            <div class="col-6">
+              <div style="background:var(--bg-primary); border-radius:.25rem; padding:.75rem; text-align:center; border: 1px solid var(--border-color);">
+                <div style="color:var(--text-secondary); font-size:.65rem; text-transform:uppercase; letter-spacing:.5px; margin-bottom:.25rem;">Check-in</div>
+                <div style="color:var(--text-primary); font-weight:700;">
+                  {{ reservation.check_in_date.strftime('%d %b') }}
+                </div>
+                <div style="color:var(--text-secondary); font-size:.75rem;">{{ reservation.check_in_date.strftime('%Y') }}</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div style="background:var(--bg-primary); border-radius:.25rem; padding:.75rem; text-align:center; border: 1px solid var(--border-color);">
+                <div style="color:var(--text-secondary); font-size:.65rem; text-transform:uppercase; letter-spacing:.5px; margin-bottom:.25rem;">Check-out</div>
+                <div style="color:var(--text-primary); font-weight:700;">
+                  {{ reservation.check_out_date.strftime('%d %b') }}
+                </div>
+                <div style="color:var(--text-secondary); font-size:.75rem;">{{ reservation.check_out_date.strftime('%Y') }}</div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-2 text-center" style="color:var(--text-secondary); font-size:.8rem;">
+            Stay Duration: {{ reservation.total_nights }} Night(s) · Capacity: {{ reservation.number_of_guests }} Guest(s)
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Summary details -->
+      <div class="row g-4 mb-4 pb-4" style="border-bottom:1px solid var(--border-color);">
+        <div class="col-md-6">
+          <div style="color:var(--text-secondary); font-size:.75rem; text-transform:uppercase; letter-spacing:.5px; margin-bottom:.5rem;">Billing Transaction</div>
+          {% if payment %}
+          <div class="d-flex align-items-center gap-2 mb-1" style="font-size: .9rem;">
+            <i class="bi bi-{% if payment.payment_method == 'Credit Card' %}credit-card{% elif payment.payment_method == 'PayPal' %}paypal{% else %}cash-coin{% endif %} text-gold"></i>
+            <span style="color:var(--text-primary);">Paid via {{ payment.payment_method }}</span>
+          </div>
+          <div style="color:var(--text-secondary); font-size:.8rem;">Payment Status:
+            <span style="color:var(--success); font-weight:600;">{{ payment.payment_status }}</span>
+          </div>
+          {% endif %}
+        </div>
+        <div class="col-md-6 text-md-end">
+          <div style="color:var(--text-secondary); font-size:.75rem; text-transform:uppercase; letter-spacing:.5px; margin-bottom:.5rem;">Grand Total Paid</div>
+          <div style="font-size:1.8rem; font-weight:300; color:var(--gold); font-family:var(--font-serif);">
+            ${{ "%.2f"|format(reservation.total_price) }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="d-flex flex-wrap gap-3 justify-content-center">
+        <a href="{{ url_for('booking.download_invoice', reservation_id=reservation.id) }}"
+           class="btn btn-gold px-4 py-2">
+          <i class="bi bi-download me-2"></i>Download PDF Invoice
+        </a>
+        <a href="{{ url_for('auth.profile') }}" class="btn btn-outline-gold px-4 py-2">
+          View Guest Dashboard
+        </a>
+        <a href="{{ url_for('main.hotels') }}" class="btn px-4 py-2"
+           style="background:rgba(255,255,255,0.05); border:1px solid var(--border-color); color:var(--text-primary); border-radius:var(--border-radius); transition: var(--transition);">
+          View Other Properties
+        </a>
+      </div>
+    </div>
+
+    <!-- Important Information Box -->
+    <div class="card-glass p-4" style="border: 1px solid var(--border-color); border-radius: var(--border-radius-lg);">
+      <h5 style="color:var(--gold); margin-bottom:1rem; font-family: var(--font-serif); font-weight: 500;">
+        <i class="bi bi-info-circle me-2"></i>Important Lodging Details
+      </h5>
+      <ul style="color:var(--text-secondary); font-size:.875rem; line-height:2; margin:0; padding-left:1.25rem;">
+        <li>Please present your booking reference code at lobby reception desks upon check-in.</li>
+        <li>Standard check-in hours begin at 3:00 PM. Early check-in requests are allocated subject to availability.</li>
+        <li>Check-out must be completed by 12:00 PM. Late check-out requests are subject to premium charges.</li>
+        <li>Should you require to cancel or modify stay details, visit your Guest Dashboard prior to 48 hours.</li>
+        <li>Reach guest relations directly at: <span style="color:var(--text-primary);">{{ hotel.phone }}</span> | <span style="color:var(--text-primary);">{{ hotel.email }}</span></li>
+      </ul>
+    </div>
+    
+  </div>
+</div>
+{% endblock %}

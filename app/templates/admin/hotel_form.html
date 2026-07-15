@@ -1,0 +1,91 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_title %}{{ title }}{% endblock %}
+
+{% block admin_content %}
+<div class="admin-header">
+  <div class="d-flex align-items-center gap-2 mb-1" style="color:var(--text-secondary); font-size:.85rem;">
+    <a href="{{ url_for('admin.hotels') }}" style="color:var(--gold)">Hotels</a>
+    <i class="bi bi-chevron-right" style="font-size:.7rem"></i>
+    <span>{{ title }}</span>
+  </div>
+  <h1>{{ title }}</h1>
+</div>
+
+<div class="card-luxury p-4 p-md-5" style="max-width: 800px;">
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {{ form.hidden_tag() }}
+    
+    <div class="row g-3">
+      <!-- Hotel Name -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.name.label.text }}</label>
+        {{ form.name(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);", placeholder="e.g. Grand Palazzo") }}
+        {% for err in form.name.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Rating -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.rating.label.text }}</label>
+        {{ form.rating(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);", placeholder="e.g. 4.8") }}
+        {% for err in form.rating.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Address -->
+      <div class="col-12">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.address.label.text }}</label>
+        {{ form.address(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);", placeholder="e.g. Via Roma 12") }}
+        {% for err in form.address.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- City / Country -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.city.label.text }}</label>
+        {{ form.city(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);", placeholder="e.g. Rome") }}
+        {% for err in form.city.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.country.label.text }}</label>
+        {{ form.country(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);", placeholder="e.g. Italy") }}
+        {% for err in form.country.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Phone / Email -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.phone.label.text }}</label>
+        {{ form.phone(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);", placeholder="e.g. +39 06 1234") }}
+        {% for err in form.phone.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.email.label.text }}</label>
+        {{ form.email(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);", placeholder="e.g. info@hotel.com") }}
+        {% for err in form.email.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Description -->
+      <div class="col-12">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.description.label.text }}</label>
+        {{ form.description(class="form-control", rows=4, style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary); resize:none;", placeholder="Detailed description of properties, history, layout, etc...") }}
+        {% for err in form.description.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Image -->
+      <div class="col-12">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.image.label.text }}</label>
+        {{ form.image(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);") }}
+        {% for err in form.image.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+        {% if hotel and hotel.image_url %}
+        <div class="mt-2">
+          <small style="color:var(--text-secondary); display:block; margin-bottom:.5rem;">Current Image:</small>
+          <img src="{{ hotel.image_url if hotel.image_url.startswith('http') else url_for('static', filename='uploads/hotels/' ~ hotel.image_url) }}" alt="Current Image" style="max-width:200px; border-radius:.5rem; border:1px solid var(--border-color);">
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="col-12 mt-4 d-flex gap-3">
+        <button type="submit" class="btn btn-gold px-5">{{ form.submit.label.text }}</button>
+        <a href="{{ url_for('admin.hotels') }}" class="btn" style="background:transparent; border:1px solid var(--border-color); color:var(--text-secondary);">Cancel</a>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Blog — Travel & Luxury{% endblock %}
+{% block meta_description %}Read the latest luxury travel guides, hotel reviews, destination tips, and insider stories from The Vespera Collection.{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section style="padding-top:140px;padding-bottom:60px;background:var(--bg-primary);">
+  <div class="container text-center">
+    <div class="section-label">✦ TRAVEL STORIES & INSIGHTS</div>
+    <h1 class="section-title">The Luxury <span>Journal</span></h1>
+    <div class="section-divider"></div>
+    <p style="color:var(--text-secondary);max-width:520px;margin:0 auto;">Insider guides, destination stories, and curated travel inspiration from the world's most exceptional destinations.</p>
+  </div>
+</section>
+
+<!-- Blog Grid -->
+<section class="section-padding" style="background:var(--bg-secondary);">
+  <div class="container">
+
+    <!-- Featured Post -->
+    {% if featured %}
+    <div class="card-luxury mb-5" style="overflow:hidden;">
+      <div class="row g-0">
+        <div class="col-lg-6">
+          {% if featured.image_url %}
+          <img src="{{ featured.image_url if featured.image_url.startswith('http') else url_for('static', filename='uploads/blog/' ~ featured.image_url) }}" alt="{{ featured.title }}"
+               style="width:100%;height:100%;min-height:320px;object-fit:cover;">
+          {% endif %}
+        </div>
+        <div class="col-lg-6 p-4 p-lg-5 d-flex flex-column justify-content-center">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span style="background:rgba(201,162,39,.1);color:var(--gold);font-size:.75rem;font-weight:700;padding:.3rem .75rem;border-radius:2rem;border:1px solid rgba(201,162,39,.3);">{{ featured.category }}</span>
+            <span style="color:var(--text-secondary);font-size:.8rem;">{{ featured.created_at.strftime('%B %d, %Y') }}</span>
+          </div>
+          <h2 style="font-family:var(--font-serif);font-size:1.75rem;color:var(--text-primary);margin-bottom:1rem;line-height:1.3;">
+            {{ featured.title }}
+          </h2>
+          <p style="color:var(--text-secondary);font-size:.9rem;line-height:1.8;margin-bottom:1.5rem;">
+            {{ featured.excerpt }}
+          </p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="https://ui-avatars.com/api/?name={{ featured.author.replace(' ','+') }}&background=C9A227&color=0D0D1A&bold=true&size=40"
+                 class="rounded-circle" width="40" height="40">
+            <div>
+              <div style="color:var(--text-primary);font-weight:600;font-size:.875rem;">{{ featured.author }}</div>
+              <div style="color:var(--text-secondary);font-size:.75rem;">The Vespera Collection</div>
+            </div>
+          </div>
+          <a href="{{ url_for('main.blog_detail', slug=featured.slug) }}" class="btn btn-gold btn-sm mt-3 align-self-start px-4 py-2">Read Full Article <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Posts Grid -->
+    {% if posts.items %}
+    <div class="row g-4">
+      {% for post in posts.items %}
+      {% if not featured or post.id != featured.id %}
+      <div class="col-md-6 col-lg-4 fade-in-up" style="animation-delay:{{ loop.index0 * 0.07 }}s">
+        <div class="hotel-card h-100">
+          <div class="hotel-card-img" style="height:220px;">
+            {% if post.image_url %}
+            <img src="{{ post.image_url if post.image_url.startswith('http') else url_for('static', filename='uploads/blog/' ~ post.image_url) }}" alt="{{ post.title }}" loading="lazy">
+            {% endif %}
+            <div class="hotel-card-badge">{{ post.category }}</div>
+          </div>
+          <div class="hotel-card-body d-flex flex-column">
+            <div style="color:var(--text-secondary);font-size:.75rem;margin-bottom:.5rem;">
+              <i class="bi bi-calendar3 me-1"></i>{{ post.created_at.strftime('%B %d, %Y') }}
+            </div>
+            <h3 class="hotel-card-title" style="font-size:1rem;line-height:1.4;-webkit-line-clamp:2;">{{ post.title }}</h3>
+            <p style="color:var(--text-secondary);font-size:.82rem;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:1rem;">
+              {{ post.excerpt }}
+            </p>
+            <div class="mt-auto">
+              <a href="{{ url_for('main.blog_detail', slug=post.slug) }}" class="btn btn-sm btn-outline-gold">Read More <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if posts.pages > 1 %}
+    <nav class="mt-5 d-flex justify-content-center">
+      <ul class="pagination">
+        {% if posts.has_prev %}
+        <li class="page-item"><a class="page-link" href="{{ url_for('main.blog', page=posts.prev_num) }}" style="background:var(--bg-card);color:var(--gold);border-color:var(--border-color);">← Prev</a></li>
+        {% endif %}
+        {% for p in posts.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+          {% if p %}
+          <li class="page-item {% if p == posts.page %}active{% endif %}">
+            <a class="page-link" href="{{ url_for('main.blog', page=p) }}" style="background:{% if p == posts.page %}var(--gold){% else %}var(--bg-card){% endif %};color:{% if p == posts.page %}var(--dark){% else %}var(--text-secondary){% endif %};border-color:var(--border-color);">{{ p }}</a>
+          </li>
+          {% else %}
+          <li class="page-item disabled"><span class="page-link" style="background:var(--bg-card);border-color:var(--border-color);">…</span></li>
+          {% endif %}
+        {% endfor %}
+        {% if posts.has_next %}
+        <li class="page-item"><a class="page-link" href="{{ url_for('main.blog', page=posts.next_num) }}" style="background:var(--bg-card);color:var(--gold);border-color:var(--border-color);">Next →</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+    {% endif %}
+
+    {% else %}
+    <div class="text-center py-5">
+      <i class="bi bi-journal-text fs-1 text-gold opacity-50 mb-3 d-block"></i>
+      <p style="color:var(--text-secondary)">No blog posts published yet. Check back soon for luxury travel insights.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_title %}{{ title }}{% endblock %}
+
+{% block admin_content %}
+<div class="admin-header">
+  <div class="d-flex align-items-center gap-2 mb-1" style="color:var(--text-secondary); font-size:.85rem;">
+    <a href="{{ url_for('admin.messages') }}" style="color:var(--gold)">Messages</a>
+    <i class="bi bi-chevron-right" style="font-size:.7rem"></i>
+    <span>{{ title }}</span>
+  </div>
+  <h1>{{ title }}</h1>
+</div>
+
+<div class="card-luxury p-3 mb-4" style="max-width:800px; border:1px solid rgba(201,162,39,.25);">
+  <div class="row g-2" style="font-size:.85rem;">
+    <div class="col-sm-6">
+      <div style="color:var(--text-secondary);">From</div>
+      <div style="font-weight:600;">{{ msg.name }}</div>
+      <div style="color:var(--text-secondary); font-size:.75rem;">{{ msg.email }}</div>
+    </div>
+    <div class="col-sm-6">
+      <div style="color:var(--text-secondary);">Submitted Date</div>
+      <div style="font-weight:600;">{{ msg.created_at.strftime('%d %b %Y, %H:%M') }}</div>
+      <div style="color:var(--text-secondary); font-size:.75rem;">Status: <span class="badge-status badge-confirmed">Read</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="card-luxury p-4 mb-4" style="max-width:800px;">
+  <h3 style="color:var(--gold); font-size:1.1rem; margin-bottom:1rem;">Original Message</h3>
+  <div style="background:var(--bg-primary); border:1px solid var(--border-color); padding:1rem; border-radius:.5rem; color:var(--text-primary); font-size:.9rem; white-space:pre-wrap; font-style:italic;">
+    <strong>Subject: {{ msg.subject }}</strong>
+
+    {{ msg.message }}
+  </div>
+</div>
+
+<div class="card-luxury p-4 p-md-5" style="max-width: 800px;">
+  <h3 style="color:var(--gold); font-size:1.1rem; margin-bottom:1.5rem;">Send Reply</h3>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="row g-3">
+      <!-- Reply Message -->
+      <div class="col-12">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.reply_message.label.text }}</label>
+        {{ form.reply_message(class="form-control", rows=6, style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary); resize:none;", placeholder="Type your response to the guest...") }}
+        {% for err in form.reply_message.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <div class="col-12 mt-4 d-flex gap-3">
+        <button type="submit" class="btn btn-gold px-5">{{ form.submit.label.text }}</button>
+        <a href="{{ url_for('admin.messages') }}" class="btn" style="background:transparent; border:1px solid var(--border-color); color:var(--text-secondary);">Cancel</a>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

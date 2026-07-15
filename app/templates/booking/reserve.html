@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block title %}Book Room - The Vespera Collection{% endblock %}
+
+{% block content %}
+<div style="background:var(--bg-secondary); min-height:100vh; padding-top:100px;">
+  <div class="container py-5" style="max-width:960px;">
+
+    <!-- Breadcrumb -->
+    <div class="d-flex align-items-center gap-2 mb-4" style="color:var(--text-secondary); font-size:.85rem;">
+      <a href="{{ url_for('main.home') }}" style="color:var(--gold); transition: var(--transition);">Home</a>
+      <i class="bi bi-chevron-right" style="font-size:.7rem;"></i>
+      <a href="{{ url_for('main.room_detail', room_type_id=room_type.id) }}" style="color:var(--gold); transition: var(--transition);">{{ room_type.name }}</a>
+      <i class="bi bi-chevron-right" style="font-size:.7rem;"></i>
+      <span>Reserve</span>
+    </div>
+
+    <!-- Progress Steps -->
+    <div class="d-flex align-items-center justify-content-center gap-0 mb-5">
+      <div class="d-flex flex-column align-items-center">
+        <div style="width:36px; height:36px; border-radius:50%; background:var(--gold-gradient); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--dark); font-size:.875rem;">1</div>
+        <small style="color:var(--gold); font-size:.7rem; margin-top:.25rem; font-weight:600; text-transform: uppercase; letter-spacing: 0.5px;">Details</small>
+      </div>
+      <div style="flex:1; height:2px; background:var(--border-color); max-width:100px; margin:0 .5rem; margin-bottom:1.25rem;"></div>
+      <div class="d-flex flex-column align-items-center">
+        <div style="width:36px; height:36px; border-radius:50%; background:var(--bg-primary); border: 1px solid var(--border-color); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--text-secondary); font-size:.875rem;">2</div>
+        <small style="color:var(--text-secondary); font-size:.7rem; margin-top:.25rem; text-transform: uppercase; letter-spacing: 0.5px;">Payment</small>
+      </div>
+      <div style="flex:1; height:2px; background:var(--border-color); max-width:100px; margin:0 .5rem; margin-bottom:1.25rem;"></div>
+      <div class="d-flex flex-column align-items-center">
+        <div style="width:36px; height:36px; border-radius:50%; background:var(--bg-primary); border: 1px solid var(--border-color); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--text-secondary); font-size:.875rem;">3</div>
+        <small style="color:var(--text-secondary); font-size:.7rem; margin-top:.25rem; text-transform: uppercase; letter-spacing: 0.5px;">Confirm</small>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      
+      <!-- Booking Form -->
+      <div class="col-lg-7">
+        <div class="card-glass p-4 p-md-5" style="border: 1px solid var(--border-color); border-radius: var(--border-radius-lg);">
+          <h2 style="font-family:var(--font-serif); font-size:1.75rem; color:var(--text-primary); margin-bottom:1.5rem; font-weight: 300;">
+            <i class="bi bi-calendar-plus text-gold me-2"></i>Booking Details
+          </h2>
+
+          <form method="post" novalidate>
+            {{ form.hidden_tag() }}
+
+            <!-- Dates Row -->
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label-luxury">Check-In Date</label>
+                {{ form.check_in(class="form-control form-control-luxury", id="res-checkin") }}
+                {% for err in form.check_in.errors %}
+                <div class="text-danger" style="font-size:.8rem; margin-top: 4px;">{{ err }}</div>
+                {% endfor %}
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-luxury">Check-Out Date</label>
+                {{ form.check_out(class="form-control form-control-luxury", id="res-checkout") }}
+                {% for err in form.check_out.errors %}
+                <div class="text-danger" style="font-size:.8rem; margin-top: 4px;">{{ err }}</div>
+                {% endfor %}
+              </div>
+            </div>
+
+            <!-- Guests -->
+            <div class="mb-3">
+              <label class="form-label-luxury">Total Guests</label>
+              {{ form.guests(class="form-select form-control-luxury", style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath fill=%22none%22 stroke=%22%23d4af37%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%222%22 d=%22m2 5 6 6 6-6%22/%3E%3C/svg%3E'); background-size: 10px; background-position: right 1rem center; background-repeat: no-repeat;") }}
+              {% for err in form.guests.errors %}
+              <div class="text-danger" style="font-size:.8rem; margin-top: 4px;">{{ err }}</div>
+              {% endfor %}
+            </div>
+
+            <!-- Special Requests -->
+            <div class="mb-4">
+              <label class="form-label-luxury">Special Requests <span style="color:var(--text-secondary); font-weight:400;">(Optional)</span></label>
+              <textarea class="form-control form-control-luxury" rows="3" placeholder="Late check-in details, pillow choices, allergy notices..." style="resize:none;"></textarea>
+            </div>
+
+            <!-- Guest Profile Info -->
+            <div class="mb-4 p-3" style="background:rgba(255,255,255,0.02); border-radius:var(--border-radius); border:1px solid var(--border-color);">
+              <div style="font-size:.75rem; color:var(--text-secondary); text-transform:uppercase; letter-spacing:.5px; margin-bottom:.75rem;">Account Profile</div>
+              <div class="d-flex align-items-center gap-3">
+                <img src="https://ui-avatars.com/api/?name={{ current_user.username }}&background=d4af37&color=07080b&bold=true&size=48"
+                     class="rounded-circle" width="44" height="44" style="border: 1px solid var(--gold);">
+                <div>
+                  <div style="color:var(--text-primary); font-weight:600;">{{ current_user.username }}</div>
+                  <div style="color:var(--text-secondary); font-size:.8rem;">{{ current_user.email }}</div>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-gold w-100 py-3">
+              Continue to Payment <i class="bi bi-arrow-right ms-2"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Summary Sidebar Card -->
+      <div class="col-lg-5">
+        <div class="card-glass p-4 sticky-top" style="top:90px; border: 1px solid var(--border-color); border-radius: var(--border-radius-lg);">
+          <h5 style="color:var(--gold); font-weight:500; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:1.25rem; font-family: var(--font-serif);">Reservation Summary</h5>
+
+          <img src="{{ room_type.image_url if room_type.image_url.startswith('http')
+                else url_for('static', filename='uploads/rooms/' ~ room_type.image_url) }}"
+               alt="{{ room_type.name }}" style="width:100%; height:160px; object-fit:cover; border-radius:var(--border-radius); border: 1px solid var(--border-color); margin-bottom:1.25rem;">
+
+          <div class="mb-3" style="padding-bottom:1rem; border-bottom:1px solid var(--border-color);">
+            <div style="font-weight:600; color:var(--text-primary); margin-bottom:.25rem; font-size: 1.1rem; font-family: var(--font-serif);">{{ room_type.name }}</div>
+            <div style="color:var(--text-secondary); font-size:.85rem; margin-bottom: 2px;">
+              <i class="bi bi-building text-gold me-1"></i>{{ hotel.name }}
+            </div>
+            <div style="color:var(--text-secondary); font-size:.85rem;">
+              <i class="bi bi-geo-alt text-gold me-1"></i>{{ hotel.city }}, {{ hotel.country }}
+            </div>
+          </div>
+
+          <div class="mb-3" style="padding-bottom:1rem; border-bottom:1px solid var(--border-color);">
+            <div class="d-flex justify-content-between mb-2" style="font-size:.875rem; color:var(--text-secondary);">
+              <span>Room Rate</span>
+              <span style="color: var(--text-primary); font-weight: 500;">${{ "%.0f"|format(room_type.price_per_night) }} / night</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2" style="font-size:.875rem; color:var(--text-secondary);">
+              <span>Estimated Taxes ({{ "%.0f"|format(room_type.tax_rate * 100) }}%)</span>
+              <span style="color: var(--text-primary);">${{ "%.0f"|format(room_type.price_per_night * room_type.tax_rate) }}</span>
+            </div>
+            <div class="d-flex justify-content-between" style="font-size:.875rem; color:var(--text-secondary);">
+              <span>Service Fees</span>
+              <span style="color: var(--text-primary);">${{ "%.0f"|format(room_type.service_fee) }}</span>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-2 mb-3" style="color:var(--text-secondary); font-size:.8rem;">
+            <i class="bi bi-shield-check text-gold"></i>
+            Encrypted Data Transaction · Free Cancellation
+          </div>
+
+          <div style="font-size:.75rem; color:var(--text-secondary); line-height:1.6; opacity: 0.8;">
+            By click booking, you acknowledge our general property policies and <a href="{{ url_for('main.terms') }}" style="color:var(--gold); text-decoration: underline;">Terms of Service</a>.
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const today = new Date().toISOString().split('T')[0];
+  const ci = document.getElementById('res-checkin');
+  const co = document.getElementById('res-checkout');
+  if (ci) { ci.min = today; }
+  if (co) { co.min = today; }
+  if (ci) {
+    ci.addEventListener('change', function() {
+      if (co && co.value < this.value) co.value = '';
+      if (co) co.min = this.value;
+    });
+  }
+});
+</script>
+{% endblock %}

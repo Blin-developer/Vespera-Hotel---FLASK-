@@ -1,0 +1,77 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_title %}Manage Room Types{% endblock %}
+
+{% block admin_content %}
+<div class="admin-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+  <div>
+    <h1>Manage Room Types</h1>
+    <p style="color:var(--text-secondary); margin: 0.25rem 0 0;">Configure guest room categories, capacities, rates, and amenities</p>
+  </div>
+  <a href="{{ url_for('admin.add_room_type') }}" class="btn btn-gold">
+    <i class="bi bi-plus-lg me-1"></i> Add Room Type
+  </a>
+</div>
+
+<div class="card-luxury p-4">
+  <div class="table-responsive">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Room Image</th>
+          <th>Hotel</th>
+          <th>Type Name</th>
+          <th>Capacity</th>
+          <th>Price / Night</th>
+          <th>Tax / Service</th>
+          <th>Amenities</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for rt in room_types %}
+        <tr>
+          <td>#{{ "%03d"|format(rt.id) }}</td>
+          <td>
+            <img src="{{ rt.image_url if rt.image_url and rt.image_url.startswith('http') else (url_for('static', filename='uploads/rooms/' ~ rt.image_url) if rt.image_url and rt.image_url != 'room_default.jpg' else 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=100&h=70&fit=crop&q=80') }}"
+                 alt="{{ rt.name }}" style="width:70px; height:45px; object-fit:cover; border-radius:.25rem;">
+          </td>
+          <td style="font-weight:600;">{{ rt.hotel.name }}</td>
+          <td>{{ rt.name }}</td>
+          <td><i class="bi bi-people-fill text-gold"></i> {{ rt.capacity }} Guest(s)</td>
+          <td style="font-weight:600; color:var(--gold);">${{ "%.2f"|format(rt.price_per_night) }}</td>
+          <td style="font-size:.75rem; color:var(--text-secondary);">
+            Taxes: {{ "%.0f"|format(rt.tax_rate * 100) }}%<br>
+            Fee: ${{ "%.2f"|format(rt.service_fee) }}
+          </td>
+          <td>
+            {% if rt.amenities %}
+            <div style="max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.8rem; color:var(--text-secondary)">
+              {{ rt.amenities }}
+            </div>
+            {% endif %}
+          </td>
+          <td class="text-end">
+            <div class="d-flex justify-content-end gap-2">
+              <a href="{{ url_for('admin.edit_room_type', rt_id=rt.id) }}" class="btn btn-sm btn-outline-gold" style="font-size:.8rem;">
+                Edit
+              </a>
+              <form action="{{ url_for('admin.delete_room_type', rt_id=rt.id) }}" method="post" onsubmit="return confirm('Are you sure you want to delete room type: {{ rt.name }}? This will delete all associated rooms and reservations.');" style="display:inline;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-sm" style="background:transparent; border:1px solid #E74C3C; color:#E74C3C; font-size:.8rem; border-radius:.5rem;">
+                  Delete
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="9" class="text-center py-4" style="color:var(--text-secondary)">No room types configured. <a href="{{ url_for('admin.add_room_type') }}" style="color:var(--gold)">Add one now</a>.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

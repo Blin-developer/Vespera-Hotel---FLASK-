@@ -1,0 +1,63 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}{{ title }} — Admin{% endblock %}
+{% block admin_content %}
+<h2 style="color:var(--text-primary);font-family:var(--font-serif);font-weight:300;margin-bottom:1.5rem;">{{ title }}</h2>
+<div class="card-glass p-4" style="border:1px solid var(--border-color);border-radius:var(--border-radius-lg);">
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="row g-3">
+      <div class="col-md-8">
+        <label class="form-label" style="color:var(--text-secondary);font-size:.75rem;text-transform:uppercase;">Post Title</label>
+        {{ form.title(class="form-control form-control-luxury") }}
+        {% for err in form.title.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" style="color:var(--text-secondary);font-size:.75rem;text-transform:uppercase;">URL Slug</label>
+        {{ form.slug(class="form-control form-control-luxury", placeholder="auto-generated") }}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" style="color:var(--text-secondary);font-size:.75rem;text-transform:uppercase;">Category</label>
+        {{ form.category(class="form-control form-control-luxury") }}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" style="color:var(--text-secondary);font-size:.75rem;text-transform:uppercase;">Author</label>
+        {{ form.author(class="form-control form-control-luxury") }}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" style="color:var(--text-secondary);font-size:.75rem;text-transform:uppercase;">Cover Image</label>
+        {{ form.image(class="form-control form-control-luxury") }}
+      </div>
+      <div class="col-12">
+        <label class="form-label" style="color:var(--text-secondary);font-size:.75rem;text-transform:uppercase;">Or External Image URL</label>
+        {{ form.image_url(class="form-control form-control-luxury", placeholder="https://images.unsplash.com/...") }}
+      </div>
+      <div class="col-12">
+        <label class="form-label" style="color:var(--text-secondary);font-size:.75rem;text-transform:uppercase;">Excerpt (Short Summary)</label>
+        {{ form.excerpt(class="form-control form-control-luxury", rows=3, style="resize:none;") }}
+        {% for err in form.excerpt.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+      <div class="col-12">
+        <label class="form-label" style="color:var(--text-secondary);font-size:.75rem;text-transform:uppercase;">Full Content (HTML Allowed)</label>
+        {{ form.content(class="form-control form-control-luxury", rows=12, style="resize:vertical;") }}
+        {% for err in form.content.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+      <div class="col-md-3">
+        <div class="form-check form-switch mt-3">
+          {{ form.is_published(class="form-check-input") }}
+          <label class="form-check-label" style="color:var(--text-secondary);">Published</label>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="form-check form-switch mt-3">
+          {{ form.is_featured(class="form-check-input") }}
+          <label class="form-check-label" style="color:var(--text-secondary);">Featured</label>
+        </div>
+      </div>
+      <div class="col-12 mt-4">
+        <button type="submit" class="btn btn-gold px-4 py-2"><i class="bi bi-check-lg me-2"></i>{{ form.submit.label.text }}</button>
+        <a href="{{ url_for('admin.blog_posts') }}" class="btn btn-outline-gold px-4 py-2 ms-2">Cancel</a>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

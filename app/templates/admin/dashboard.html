@@ -1,0 +1,226 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_title %}Dashboard{% endblock %}
+
+{% block admin_content %}
+<div class="admin-header">
+  <h1>Dashboard Overview</h1>
+  <p style="color:var(--text-secondary); margin: 0.25rem 0 0;">Key metrics and recent activity for the Luxury Hotels platform</p>
+</div>
+
+<!-- Stats Row -->
+<div class="row g-4 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-card-label">Total Revenue</div>
+      <div class="stat-card-value">${{ "%.2f"|format(stats.revenue) }}</div>
+      <div style="font-size: .75rem; color: #2ECC71; margin-top: .25rem;"><i class="bi bi-graph-up"></i> Completed payments</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-card-label">Reservations</div>
+      <div class="stat-card-value">{{ stats.reservations }}</div>
+      <div style="font-size: .75rem; color: var(--text-secondary); margin-top: .25rem;">
+        <span style="color:#2ECC71">{{ stats.confirmed }} confirmed</span> / <span style="color:#F39C12">{{ stats.pending }} pending</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-card-label">Occupancy Rate</div>
+      <div class="stat-card-value">{{ stats.occupancy_rate }}%</div>
+      <div style="font-size: .75rem; color: var(--text-secondary); margin-top: .25rem;">Live room utilization</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-card-label">Unread Messages</div>
+      <div class="stat-card-value">{{ stats.messages }}</div>
+      <div style="font-size: .75rem; color: {% if stats.messages > 0 %}#E74C3C{% else %}var(--text-secondary){% endif %}; margin-top: .25rem;">
+        {% if stats.messages > 0 %}<i class="bi bi-exclamation-circle-fill"></i> Needs attention{% else %}Inbox is clear{% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Secondary Stats Row -->
+<div class="row g-4 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-card-label">Total Reviews</div>
+      <div class="stat-card-value">{{ stats.reviews }}</div>
+      <div style="font-size: .75rem; color: var(--text-secondary); margin-top: .25rem;">Feedback entries</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-card-label">Registered Guests</div>
+      <div class="stat-card-value">{{ stats.users }}</div>
+      <div style="font-size: .75rem; color: var(--text-secondary); margin-top: .25rem;">Total guest list</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-card-label">Hotels Collection</div>
+      <div class="stat-card-value">{{ stats.hotels }}</div>
+      <div style="font-size: .75rem; color: var(--text-secondary); margin-top: .25rem;">Active luxury properties</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="stat-card">
+      <div class="stat-card-label">Active Keys</div>
+      <div class="stat-card-value">{{ stats.rooms }}</div>
+      <div style="font-size: .75rem; color: var(--text-secondary); margin-top: .25rem;">Total physical rooms</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <!-- Recent Reservations -->
+  <div class="col-lg-8">
+    <div class="card-luxury p-4 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 style="font-family:var(--font-serif); color:var(--text-primary); margin:0;">Recent Reservations</h5>
+        <a href="{{ url_for('admin.reservations') }}" class="btn btn-sm btn-outline-gold">View All</a>
+      </div>
+      <div class="table-responsive">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Hotel</th>
+              <th>Guest</th>
+              <th>Details</th>
+              <th>Nights</th>
+              <th>Total</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for res in recent_reservations %}
+            <tr>
+              <td><strong style="color:var(--gold);">{{ res.room.room_type.hotel.name }}</strong></td>
+              <td>
+                <div style="font-weight:600;">{{ res.user.username }}</div>
+                <div style="font-size:.75rem; color:var(--text-secondary)">{{ res.user.email }}</div>
+              </td>
+              <td>
+                <div style="font-size:.85rem;">{{ res.room.room_type.hotel.name }}</div>
+                <div style="font-size:.75rem; color:var(--text-secondary)">Room {{ res.room.room_number }} ({{ res.room.room_type.name }})</div>
+              </td>
+              <td>{{ res.total_nights }}</td>
+              <td style="font-weight:600; color:var(--gold);">${{ "%.2f"|format(res.total_price) }}</td>
+              <td>
+                <span class="badge-status badge-{% if res.status == 'Confirmed' %}confirmed{% elif res.status == 'Pending' %}pending{% else %}cancelled{% endif %}">
+                  {{ res.status }}
+                </span>
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="6" class="text-center py-4" style="color:var(--text-secondary)">No reservations found.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Users -->
+  <div class="col-lg-4">
+    <div class="card-luxury p-4 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 style="font-family:var(--font-serif); color:var(--text-primary); margin:0;">New Users</h5>
+        <a href="{{ url_for('admin.users') }}" class="btn btn-sm btn-outline-gold">View All</a>
+      </div>
+      <div class="d-flex flex-column gap-3">
+        {% for u in recent_users %}
+        <div class="d-flex align-items-center gap-3 pb-3 {% if not loop.last %}border-bottom{% endif %}" style="border-color:var(--border-color) !important;">
+          <img src="https://ui-avatars.com/api/?name={{ u.username }}&background=C9A227&color=0D0D1A&bold=true&size=40" class="rounded-circle" width="40" height="40" alt="{{ u.username }}">
+          <div style="flex:1; min-width:0;">
+            <div style="font-weight:600; color:var(--text-primary); text-overflow:ellipsis; overflow:hidden; white-space:nowrap;">{{ u.username }}</div>
+            <div style="font-size:.75rem; color:var(--text-secondary); text-overflow:ellipsis; overflow:hidden; white-space:nowrap;">{{ u.email }}</div>
+          </div>
+          <div>
+            <span class="badge" style="background:rgba(201,162,39,.1); color:var(--gold); border:1px solid rgba(201,162,39,.3); font-size:.7rem;">{{ u.role.name }}</span>
+          </div>
+        </div>
+        {% else %}
+        <div class="text-center py-4" style="color:var(--text-secondary)">No users found.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Recent Payments -->
+  <div class="col-lg-6">
+    <div class="card-luxury p-4 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 style="font-family:var(--font-serif); color:var(--text-primary); margin:0;">Recent Payments</h5>
+        <a href="{{ url_for('admin.payments') }}" class="btn btn-sm btn-outline-gold">View All</a>
+      </div>
+      <div class="table-responsive">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Tx ID</th>
+              <th>Amount</th>
+              <th>Method</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in recent_payments %}
+            <tr>
+              <td style="font-size: .8rem;">{{ p.transaction_id }}</td>
+              <td style="font-weight:600; color:var(--gold);">${{ "%.2f"|format(p.amount) }}</td>
+              <td>{{ p.payment_method }}</td>
+              <td>
+                <span class="badge-status badge-{% if p.payment_status == 'Completed' %}confirmed{% elif p.payment_status == 'Refunded' %}refunded{% else %}pending{% endif %}">
+                  {{ p.payment_status }}
+                </span>
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="4" class="text-center py-4" style="color:var(--text-secondary)">No payments found.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Messages/Inquiries -->
+  <div class="col-lg-6">
+    <div class="card-luxury p-4 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 style="font-family:var(--font-serif); color:var(--text-primary); margin:0;">Recent Inquiries</h5>
+        <a href="{{ url_for('admin.messages') }}" class="btn btn-sm btn-outline-gold">View All</a>
+      </div>
+      <div class="d-flex flex-column gap-3">
+        {% for m in recent_messages %}
+        <div class="d-flex align-items-center gap-3 pb-3 {% if not loop.last %}border-bottom{% endif %}" style="border-color:var(--border-color) !important;">
+          <div style="flex:1; min-width:0;">
+            <div class="d-flex justify-content-between align-items-start">
+              <span style="font-weight:600; color:var(--text-primary);">{{ m.name }}</span>
+              <span style="font-size:.7rem; color:var(--text-secondary)">{{ m.created_at.strftime('%d %b %H:%M') }}</span>
+            </div>
+            <div style="font-size:.8rem; font-weight: 500; color:var(--gold); margin: 2px 0;">{{ m.subject }}</div>
+            <div style="font-size:.75rem; color:var(--text-secondary); text-overflow:ellipsis; overflow:hidden; white-space:nowrap;">{{ m.message }}</div>
+          </div>
+          <div>
+            <span class="badge {% if m.status == 'Unread' %}bg-danger{% else %}bg-secondary{% endif %}" style="font-size:.65rem;">{{ m.status }}</span>
+          </div>
+        </div>
+        {% else %}
+        <div class="text-center py-4" style="color:var(--text-secondary)">No inquiries found.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

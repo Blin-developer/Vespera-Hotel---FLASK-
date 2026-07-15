@@ -1,0 +1,47 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_title %}{{ title }}{% endblock %}
+
+{% block admin_content %}
+<div class="admin-header">
+  <div class="d-flex align-items-center gap-2 mb-1" style="color:var(--text-secondary); font-size:.85rem;">
+    <a href="{{ url_for('admin.rooms') }}" style="color:var(--gold)">Rooms</a>
+    <i class="bi bi-chevron-right" style="font-size:.7rem"></i>
+    <span>{{ title }}</span>
+  </div>
+  <h1>{{ title }}</h1>
+</div>
+
+<div class="card-luxury p-4 p-md-5" style="max-width: 600px;">
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+
+    <div class="row g-3">
+      <!-- Room Type choice selection -->
+      <div class="col-12">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.room_type_id.label.text }}</label>
+        {{ form.room_type_id(class="form-select", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);") }}
+        {% for err in form.room_type_id.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Room Number -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.room_number.label.text }}</label>
+        {{ form.room_number(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);", placeholder="e.g. 101 or 305B") }}
+        {% for err in form.room_number.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Status -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.status.label.text }}</label>
+        {{ form.status(class="form-select", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);") }}
+        {% for err in form.status.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <div class="col-12 mt-4 d-flex gap-3">
+        <button type="submit" class="btn btn-gold px-5">{{ form.submit.label.text }}</button>
+        <a href="{{ url_for('admin.rooms') }}" class="btn" style="background:transparent; border:1px solid var(--border-color); color:var(--text-secondary);">Cancel</a>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

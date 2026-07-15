@@ -1,0 +1,131 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_title %}Manage Reservations{% endblock %}
+
+{% block admin_content %}
+<div class="admin-header">
+  <h1>Manage Reservations</h1>
+  <p style="color:var(--text-secondary); margin: 0.25rem 0 0;">Review, confirm, cancel guest bookings</p>
+</div>
+
+<!-- Filters -->
+<div class="card-luxury p-3 mb-4 d-flex align-items-center justify-content-between flex-wrap gap-3">
+  <div class="d-flex align-items-center gap-2">
+    <span style="font-size: .85rem; color:var(--text-secondary)"><i class="bi bi-filter"></i> Filter by status:</span>
+    <a href="{{ url_for('admin.reservations') }}" class="btn btn-sm {% if not status %}btn-gold{% else %}btn-outline-gold{% endif %}" style="font-size: .75rem; border-radius: 1.5rem; padding: .25rem .75rem;">All</a>
+    <a href="{{ url_for('admin.reservations', status='Confirmed') }}" class="btn btn-sm {% if status == 'Confirmed' %}btn-gold{% else %}btn-outline-gold{% endif %}" style="font-size: .75rem; border-radius: 1.5rem; padding: .25rem .75rem;">Confirmed</a>
+    <a href="{{ url_for('admin.reservations', status='Pending') }}" class="btn btn-sm {% if status == 'Pending' %}btn-gold{% else %}btn-outline-gold{% endif %}" style="font-size: .75rem; border-radius: 1.5rem; padding: .25rem .75rem;">Pending</a>
+    <a href="{{ url_for('admin.reservations', status='Cancelled') }}" class="btn btn-sm {% if status == 'Cancelled' %}btn-gold{% else %}btn-outline-gold{% endif %}" style="font-size: .75rem; border-radius: 1.5rem; padding: .25rem .75rem;">Cancelled</a>
+  </div>
+</div>
+
+<div class="card-luxury p-4">
+  <div class="table-responsive">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Hotel</th>
+          <th>Guest Info</th>
+          <th>Property / Room</th>
+          <th>Check In/Out</th>
+          <th>Nights/Guests</th>
+          <th>Total Price</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for res in reservations.items %}
+        <tr>
+          <td><strong style="color:var(--gold);">{{ res.room.room_type.hotel.name }}</strong></td>
+          <td>
+            <div style="font-weight:600;">{{ res.user.username }}</div>
+            <div style="font-size:.75rem; color:var(--text-secondary)">{{ res.user.email }}</div>
+          </td>
+          <td>
+            <div style="font-size:.85rem;">{{ res.room.room_type.hotel.name }}</div>
+            <div style="font-size:.75rem; color:var(--text-secondary)">Room {{ res.room.room_number }} ({{ res.room.room_type.name }})</div>
+          </td>
+          <td>
+            <div style="font-size:.85rem;">In: <strong>{{ res.check_in_date.strftime('%d %b %Y') }}</strong></div>
+            <div style="font-size:.85rem;">Out: <strong>{{ res.check_out_date.strftime('%d %b %Y') }}</strong></div>
+          </td>
+          <td>{{ res.total_nights }} Night(s) / {{ res.number_of_guests }} Guest(s)</td>
+          <td style="font-weight:600; color:var(--gold);">${{ "%.2f"|format(res.total_price) }}</td>
+          <td>
+            <span class="badge-status badge-{% if res.status == 'Confirmed' %}confirmed{% elif res.status == 'Pending' %}pending{% else %}cancelled{% endif %}">
+              {{ res.status }}
+            </span>
+          </td>
+          <td class="text-end">
+            <div class="d-flex justify-content-end gap-2 flex-wrap" style="max-width:240px; margin-left:auto;">
+              <a href="{{ url_for('admin.edit_reservation', res_id=res.id) }}" class="btn btn-sm btn-gold" style="font-size:.8rem;">Edit</a>
+              {% if res.status == 'Pending' %}
+              <form action="{{ url_for('admin.confirm_reservation', res_id=res.id) }}" method="post" style="display:inline;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-sm btn-gold" style="font-size:.8rem; background: #2ECC71; border-color: #2ECC71; color: white;">Confirm</button>
+              </form>
+              {% endif %}
+              {% if res.status in ['Pending', 'Confirmed'] %}
+              <form action="{{ url_for('admin.cancel_reservation', res_id=res.id) }}" method="post" onsubmit="return confirm('Are you sure you want to cancel {{ res.user.username }} booking at {{ res.room.room_type.hotel.name }}?');" style="display:inline;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-sm" style="background:transparent; border:1px solid #E74C3C; color:#E74C3C; font-size:.8rem; border-radius:.5rem;">Cancel</button>
+              </form>
+              {% endif %}
+              <form action="{{ url_for('admin.delete_reservation', res_id=res.id) }}" method="post" onsubmit="return confirm('Are you sure you want to permanently delete {{ res.user.username }} booking at {{ res.room.room_type.hotel.name }}? This cannot be undone.');" style="display:inline;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-sm" style="background:rgba(231,76,60,0.1); border:1px solid #E74C3C; color:#E74C3C; font-size:.8rem; border-radius:.5rem;" title="Delete Permanently"><i class="bi bi-trash"></i></button>
+              </form>
+              {% if res.payment %}
+              <a href="{{ url_for('booking.download_invoice', reservation_id=res.id) }}" class="btn btn-sm btn-outline-gold" style="font-size:.8rem;" title="Download PDF Invoice">
+                <i class="bi bi-download"></i>
+              </a>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="8" class="text-center py-4" style="color:var(--text-secondary)">No reservations found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  {% if reservations.pages > 1 %}
+  <nav class="mt-4 d-flex justify-content-center">
+    <ul class="pagination pagination-sm" style="gap:.25rem;">
+      {% if reservations.has_prev %}
+      <li class="page-item">
+        <a class="page-link" href="{{ url_for('admin.reservations', page=reservations.prev_num, status=status) }}"
+           style="background:var(--bg-card);border-color:var(--border-color);color:var(--text-primary);border-radius:.5rem;">
+          <i class="bi bi-chevron-left"></i>
+        </a>
+      </li>
+      {% endif %}
+      {% for p in reservations.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+        {% if p %}
+        <li class="page-item {% if p == reservations.page %}active{% endif %}">
+          <a class="page-link" href="{{ url_for('admin.reservations', page=p, status=status) }}"
+             style="background:{% if p == reservations.page %}var(--gold){% else %}var(--bg-card){% endif %};border-color:{% if p == reservations.page %}var(--gold){% else %}var(--border-color){% endif %};color:{% if p == reservations.page %}#0D0D1A{% else %}var(--text-primary){% endif %};border-radius:.5rem;font-weight:{% if p == reservations.page %}700{% else %}400{% endif %};">
+            {{ p }}
+          </a>
+        </li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link" style="background:var(--bg-card);border-color:var(--border-color);color:var(--text-secondary);">…</span></li>
+        {% endif %}
+      {% endfor %}
+      {% if reservations.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="{{ url_for('admin.reservations', page=reservations.next_num, status=status) }}"
+           style="background:var(--bg-card);border-color:var(--border-color);color:var(--text-primary);border-radius:.5rem;">
+          <i class="bi bi-chevron-right"></i>
+        </a>
+      </li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}

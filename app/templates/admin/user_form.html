@@ -1,0 +1,78 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_title %}{{ title }}{% endblock %}
+
+{% block admin_content %}
+<div class="admin-header">
+  <div class="d-flex align-items-center gap-2 mb-1" style="color:var(--text-secondary); font-size:.85rem;">
+    <a href="{{ url_for('admin.users') }}" style="color:var(--gold)">Users</a>
+    <i class="bi bi-chevron-right" style="font-size:.7rem"></i>
+    <span>{{ title }}</span>
+  </div>
+  <h1>{{ title }}</h1>
+</div>
+
+<div class="card-luxury p-4 p-md-5" style="max-width: 800px;">
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="row g-3">
+
+      <!-- Username -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.username.label.text }}</label>
+        {{ form.username(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);", placeholder="e.g. john_doe") }}
+        {% for err in form.username.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Email -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.email.label.text }}</label>
+        {{ form.email(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);", placeholder="user@example.com") }}
+        {% for err in form.email.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Role -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.role_id.label.text }}</label>
+        {{ form.role_id(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);") }}
+        {% for err in form.role_id.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- New Password -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.new_password.label.text }}</label>
+        {{ form.new_password(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);", placeholder="Leave blank to keep current") }}
+        {% for err in form.new_password.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Toggles -->
+      <div class="col-md-6 d-flex align-items-center gap-4" style="margin-top:0.5rem;">
+        <div class="form-check">
+          {{ form.is_active(class="form-check-input", style="background:var(--bg-primary); border-color:var(--border-color); cursor:pointer;") }}
+          <label class="form-check-label ms-2" for="is_active" style="color:var(--text-primary); cursor:pointer;">Active Account</label>
+          {% for err in form.is_active.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+        </div>
+        <div class="form-check">
+          {{ form.email_verified(class="form-check-input", style="background:var(--bg-primary); border-color:var(--border-color); cursor:pointer;") }}
+          <label class="form-check-label ms-2" for="email_verified" style="color:var(--text-primary); cursor:pointer;">Email Verified</label>
+          {% for err in form.email_verified.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+        </div>
+      </div>
+
+      {% if user %}
+      <div class="col-12">
+        <div class="p-3 rounded" style="background:rgba(201,162,39,.08); border:1px solid rgba(201,162,39,.2); font-size:.82rem; color:var(--text-secondary);">
+          <i class="bi bi-info-circle" style="color:var(--gold);"></i>
+          Editing user <strong style="color:var(--gold);">{{ user.username }}</strong> (ID #{{ user.id }})
+          &mdash; Account created {{ user.created_at.strftime('%d %b %Y') }}.
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="col-12 mt-4 d-flex gap-3">
+        <button type="submit" class="btn btn-gold px-5">{{ form.submit.label.text }}</button>
+        <a href="{{ url_for('admin.users') }}" class="btn" style="background:transparent; border:1px solid var(--border-color); color:var(--text-secondary);">Cancel</a>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

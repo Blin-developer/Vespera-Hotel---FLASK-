@@ -1,0 +1,63 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_title %}Manage Rooms{% endblock %}
+
+{% block admin_content %}
+<div class="admin-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+  <div>
+    <h1>Manage Rooms</h1>
+    <p style="color:var(--text-secondary); margin: 0.25rem 0 0;">Create and update physical rooms and track occupancy status</p>
+  </div>
+  <a href="{{ url_for('admin.add_room') }}" class="btn btn-gold">
+    <i class="bi bi-plus-lg me-1"></i> Add Room
+  </a>
+</div>
+
+<div class="card-luxury p-4">
+  <div class="table-responsive">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Hotel</th>
+          <th>Room Number</th>
+          <th>Type Category</th>
+          <th>Status</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rooms %}
+        <tr>
+          <td>#{{ "%04d"|format(r.id) }}</td>
+          <td style="font-weight:600;">{{ r.room_type.hotel.name }}</td>
+          <td><strong style="color:var(--gold);">{{ r.room_number }}</strong></td>
+          <td>{{ r.room_type.name }}</td>
+          <td>
+            <span class="badge-status badge-{% if r.status == 'Available' %}confirmed{% elif r.status == 'Occupied' %}pending{% else %}cancelled{% endif %}">
+              {{ r.status }}
+            </span>
+          </td>
+          <td class="text-end">
+            <div class="d-flex justify-content-end gap-2">
+              <a href="{{ url_for('admin.edit_room', room_id=r.id) }}" class="btn btn-sm btn-outline-gold" style="font-size:.8rem;">
+                Edit
+              </a>
+              <form action="{{ url_for('admin.delete_room', room_id=r.id) }}" method="post" onsubmit="return confirm('Are you sure you want to delete room: {{ r.room_number }}?');" style="display:inline;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-sm" style="background:transparent; border:1px solid #E74C3C; color:#E74C3C; font-size:.8rem; border-radius:.5rem;">
+                  Delete
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="6" class="text-center py-4" style="color:var(--text-secondary)">No rooms found. <a href="{{ url_for('admin.add_room') }}" style="color:var(--gold)">Add one now</a>.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Exclusive Offers & Packages{% endblock %}
+{% block meta_description %}Savour private travel package arrangements, culinary escape retreats, and seasonal savings at The Vespera Collection.{% endblock %}
+
+{% block content %}
+
+<!-- Header -->
+<section class="page-header" style="background: linear-gradient(rgba(7, 8, 11, 0.6), rgba(7, 8, 11, 0.8)), url('https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=1600&h=700&q=80') center/cover no-repeat;">
+  <div class="container">
+    <div class="section-label" style="color: var(--gold);">✦ PRIVILEGED ACCESS</div>
+    <h1 class="page-header-title">Bespoke Offers</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb breadcrumb-luxury justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{{ url_for('main.home') }}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Offers</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- Offers List -->
+<section class="section-padding bg-dark-luxury">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">✦ SEASONAL PRIVILEGES</div>
+      <h2 class="section-title">Curated Luxury <span>Packages</span></h2>
+      <div class="section-divider"></div>
+      <p style="color:var(--text-secondary); max-width: 500px; margin:0 auto;">Explore our selected itineraries, tailored to deliver unforgettable 5-star experiences.</p>
+    </div>
+
+    <div class="row g-5">
+      {% for o in offers %}
+      <div class="col-lg-6">
+        <div class="offer-card" style="height: 380px;">
+          {% if o.image_url and o.image_url.startswith('http') %}
+          <img src="{{ o.image_url }}" alt="{{ o.title }}">
+          {% else %}
+          <img src="{{ url_for('static', filename='uploads/offers/' ~ (o.image_url if o.image_url else 'default_offer.jpg')) }}" alt="{{ o.title }}">
+          {% endif %}
+          <div class="offer-card-overlay">
+            <div class="offer-discount">
+              ✧ {% if o.discount_percent %}{{ o.discount_percent }}% OFF{% endif %}
+              {% if o.promo_code %} | CODE: {{ o.promo_code }}{% endif %}
+            </div>
+            <h3 style="font-family: var(--font-serif); color:white; font-weight:700; font-size: 1.8rem;" class="mb-2">{{ o.title }}</h3>
+            <p style="color:rgba(255,255,255,0.8); font-size:.9rem; max-width: 450px;" class="mb-4">
+              {{ o.description }}
+            </p>
+            <div>
+              <a href="{{ url_for('main.rooms') }}" class="btn btn-gold btn-sm py-2 px-3">Explore Package</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <div class="col-12 text-center py-5">
+        <p style="color:var(--text-secondary)">No seasonal offers currently available. Please check back later or contact guest relations.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Bottom CTA -->
+<section class="section-padding bg-secondary text-center">
+  <div class="container">
+    <div class="section-label">✦ CUSTOM BESPOKE TRIPS</div>
+    <h2 class="section-title" style="color:white; margin:1rem 0;">Desire a Bespoke Arrangement?</h2>
+    <p style="color:var(--text-secondary); max-width: 580px; margin:0 auto 2rem;">
+      Our concierge planners will design private yacht excursions, helicopter transfers, and custom historical tours matching your precise requirements.
+    </p>
+    <a href="{{ url_for('main.contact') }}" class="btn btn-gold px-5 py-3">Enquire With Guest Relations</a>
+  </div>
+</section>
+
+{% endblock %}

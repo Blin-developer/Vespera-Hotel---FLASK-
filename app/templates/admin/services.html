@@ -1,0 +1,91 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_title %}Manage Services{% endblock %}
+
+{% block admin_content %}
+<div class="admin-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+  <div>
+    <h1>Manage Services</h1>
+    <p style="color:var(--text-secondary); margin: 0.25rem 0 0;">Create, view, edit, and delete luxury services for hotel guests</p>
+  </div>
+  <a href="{{ url_for('admin.add_service') }}" class="btn btn-gold">
+    <i class="bi bi-plus-lg me-1"></i> Add Service
+  </a>
+</div>
+
+<div class="card-luxury p-4">
+  <div class="table-responsive">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Service Image</th>
+          <th>Name</th>
+          <th>Icon</th>
+          <th>Price</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Sort Order</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in services %}
+        <tr>
+          <td>#{{ "%03d"|format(s.id) }}</td>
+          <td>
+            {% if s.image_url and s.image_url.startswith('http') %}
+            <img src="{{ s.image_url }}" alt="{{ s.name }}" style="width:70px; height:45px; object-fit:cover; border-radius:.25rem; border: 1px solid var(--border-color);">
+            {% else %}
+            <img src="{{ url_for('static', filename='uploads/services/' ~ (s.image_url if s.image_url else 'default_service.jpg')) }}" alt="{{ s.name }}" style="width:70px; height:45px; object-fit:cover; border-radius:.25rem; border: 1px solid var(--border-color);">
+            {% endif %}
+          </td>
+          <td style="font-weight:600;">{{ s.name }}</td>
+          <td>
+            <div class="d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; border-radius: .25rem; background: rgba(212, 175, 55, 0.1);">
+              <i class="bi {{ s.icon if s.icon else 'bi-stars' }} text-gold"></i>
+            </div>
+          </td>
+          <td>
+            {% if s.price %}
+            <span style="font-weight:600; color:var(--gold);">${{ "%.2f"|format(s.price) }}</span>
+            {% else %}
+            <span style="color:var(--text-secondary); font-size:.85rem; font-style:italic;">Complimentary</span>
+            {% endif %}
+          </td>
+          <td>
+            <span class="badge" style="background: rgba(212, 175, 55, 0.1); color: var(--gold); border: 1px solid rgba(212, 175, 55, 0.2); font-size: .75rem; text-transform: uppercase;">
+              {{ s.category }}
+            </span>
+          </td>
+          <td>
+            {% if s.is_active %}
+            <span class="text-success"><i class="bi bi-check-circle-fill"></i> Active</span>
+            {% else %}
+            <span style="color: var(--text-secondary);"><i class="bi bi-x-circle"></i> Inactive</span>
+            {% endif %}
+          </td>
+          <td>{{ s.sort_order }}</td>
+          <td class="text-end">
+            <div class="d-flex justify-content-end gap-2">
+              <a href="{{ url_for('admin.edit_service', service_id=s.id) }}" class="btn btn-sm btn-outline-gold" style="font-size:.8rem;">
+                Edit
+              </a>
+              <form action="{{ url_for('admin.delete_service', service_id=s.id) }}" method="post" onsubmit="return confirm('Are you sure you want to delete service: {{ s.name }}?');" style="display:inline;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-sm" style="background:transparent; border:1px solid #E74C3C; color:#E74C3C; font-size:.8rem; border-radius:.5rem;">
+                  Delete
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="9" class="text-center py-4" style="color:var(--text-secondary)">No services found. <a href="{{ url_for('admin.add_service') }}" style="color:var(--gold)">Add one now</a>.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

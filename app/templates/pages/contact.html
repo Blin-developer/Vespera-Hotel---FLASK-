@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}Contact The Vespera Collection{% endblock %}
+{% block meta_description %}Get in touch with The Vespera Collection. Contact our 24/7 guest relations and private butler desk for reservations or custom itineraries.{% endblock %}
+
+{% block content %}
+
+<!-- Header -->
+<section class="page-header" style="background: linear-gradient(rgba(7, 8, 11, 0.6), rgba(7, 8, 11, 0.8)), url('https://images.unsplash.com/photo-1522083165195-342750297f4e?auto=format&fit=crop&w=1600&h=700&q=80') center/cover no-repeat;">
+  <div class="container">
+    <div class="section-label" style="color: var(--gold);">✦ CONCIERGE RELATIONSHIPS</div>
+    <h1 class="page-header-title">Contact Guest Relations</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb breadcrumb-luxury justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{{ url_for('main.home') }}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Contact</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- Info Cards Grid -->
+<section style="background: var(--bg-secondary); padding: 4rem 0; border-bottom: 1px solid var(--border-color);">
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+      {% for icon, title, line1, line2 in [
+        ('bi-telephone', 'Private Desk', '+1 (800) 837-7372', 'Toll-Free, 24/7 Service'),
+        ('bi-envelope', 'Reservations', 'relations@vesperacollection.com', 'Replies within 1 hour'),
+        ('bi-geo-alt', 'Central Offices', '730 Fifth Avenue, New York', 'NY 10019, USA'),
+        ('bi-clock', 'Availability', 'Monday – Sunday', 'Open 365 days')
+      ] %}
+      <div class="col-sm-6 col-lg-3">
+        <div class="card-glass p-4 text-center h-100" style="border: 1px solid var(--border-color); border-radius: var(--border-radius-lg);">
+          <div class="mb-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; border-radius: 50%; background: rgba(212, 175, 55, 0.1); margin: 0 auto;">
+            <i class="bi {{ icon }} fs-4 text-gold"></i>
+          </div>
+          <h5 style="color: var(--text-primary); font-family: var(--font-serif); margin-bottom: .5rem; font-weight: 600;">{{ title }}</h5>
+          <div style="color: var(--text-secondary); font-size: .85rem; margin-bottom: 2px;">{{ line1 }}</div>
+          <div style="color: var(--gold); font-size: .8rem; font-weight: 500; text-transform: uppercase;">{{ line2 }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Contact Form Section -->
+<section class="section-padding bg-dark-luxury">
+  <div class="container">
+    <div class="row g-5">
+      
+      <!-- Contact Form -->
+      <div class="col-lg-7">
+        <div class="card-glass p-4 p-md-5" style="border: 1px solid var(--border-color); border-radius: var(--border-radius-lg);">
+          <h3 style="font-family: var(--font-serif); color: var(--text-primary); margin-bottom: 1.5rem; font-weight: 300;">
+            <i class="bi bi-chat-dots text-gold me-2"></i>Send an Inquiry
+          </h3>
+          
+          <form method="post" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="row g-3">
+              <!-- Name -->
+              <div class="col-sm-6">
+                <label class="form-label-luxury" style="color: var(--text-secondary); font-size: .75rem; text-transform: uppercase;">Full Name</label>
+                {{ form.name(class="form-control form-control-luxury", placeholder="Lord / Lady Name") }}
+                {% for err in form.name.errors %}<div class="text-danger" style="font-size: .8rem; margin-top: 4px;">{{ err }}</div>{% endfor %}
+              </div>
+              <!-- Email -->
+              <div class="col-sm-6">
+                <label class="form-label-luxury" style="color: var(--text-secondary); font-size: .75rem; text-transform: uppercase;">Email Address</label>
+                {{ form.email(class="form-control form-control-luxury", placeholder="name@email.com") }}
+                {% for err in form.email.errors %}<div class="text-danger" style="font-size: .8rem; margin-top: 4px;">{{ err }}</div>{% endfor %}
+              </div>
+              <!-- Subject -->
+              <div class="col-12">
+                <label class="form-label-luxury" style="color: var(--text-secondary); font-size: .75rem; text-transform: uppercase;">Subject</label>
+                {{ form.subject(class="form-control form-control-luxury", placeholder="Reason for contacting us...") }}
+                {% for err in form.subject.errors %}<div class="text-danger" style="font-size: .8rem; margin-top: 4px;">{{ err }}</div>{% endfor %}
+              </div>
+              <!-- Message -->
+              <div class="col-12">
+                <label class="form-label-luxury" style="color: var(--text-secondary); font-size: .75rem; text-transform: uppercase;">Message Description</label>
+                {{ form.message(class="form-control form-control-luxury", rows=5, placeholder="Detail your itinerary, room preference, or concierge request...", style="resize: none;") }}
+                {% for err in form.message.errors %}<div class="text-danger" style="font-size: .8rem; margin-top: 4px;">{{ err }}</div>{% endfor %}
+              </div>
+              <!-- Submit Button -->
+              <div class="col-12 mt-4">
+                <button type="submit" class="btn btn-gold px-5 py-3 fw-bold">
+                  <i class="bi bi-send me-2"></i>Send Message
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Side Information panel -->
+      <div class="col-lg-5">
+        <!-- Google Map details box -->
+        <div class="card-glass mb-4" style="border: 1px solid var(--border-color); border-radius: var(--border-radius-lg); overflow: hidden;">
+          <div style="height: 280px; background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 1rem; padding: 2rem; text-align: center;">
+            <i class="bi bi-map fs-1 text-gold opacity-50"></i>
+            <div style="color: var(--text-primary); font-family: var(--font-serif); font-size: 1.25rem;">730 Fifth Avenue, New York</div>
+            <p style="color: var(--text-secondary); font-size: .8rem; margin: 0;">Located in the Crown Building in Manhattan.</p>
+            <a href="https://maps.google.com" target="_blank" class="btn btn-sm btn-outline-gold mt-2">
+              <i class="bi bi-box-arrow-up-right me-1"></i>Open in Maps
+            </a>
+          </div>
+        </div>
+
+        <!-- Social Connections -->
+        <div class="card-glass p-4" style="border: 1px solid var(--border-color); border-radius: var(--border-radius-lg);">
+          <h5 style="color: var(--gold); font-family: var(--font-serif); margin-bottom: 1.25rem; font-weight: 500;">Collection Socials</h5>
+          <div class="d-flex gap-2 flex-wrap">
+            {% for icon, label, url in [('bi-facebook', 'Facebook', '#'), ('bi-instagram', 'Instagram', '#'), ('bi-twitter-x', 'Twitter', '#'), ('bi-linkedin', 'LinkedIn', '#')] %}
+            <a href="{{ url }}" class="btn btn-sm"
+               style="background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); color: var(--text-secondary); border-radius: .25rem; font-size: .8rem; transition: var(--transition);">
+              <i class="bi {{ icon }} me-1 text-gold"></i>{{ label }}
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

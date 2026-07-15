@@ -1,0 +1,96 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_title %}{{ title }}{% endblock %}
+
+{% block admin_content %}
+<div class="admin-header">
+  <div class="d-flex align-items-center gap-2 mb-1" style="color:var(--text-secondary); font-size:.85rem;">
+    <a href="{{ url_for('admin.room_types') }}" style="color:var(--gold)">Room Types</a>
+    <i class="bi bi-chevron-right" style="font-size:.7rem"></i>
+    <span>{{ title }}</span>
+  </div>
+  <h1>{{ title }}</h1>
+</div>
+
+<div class="card-luxury p-4 p-md-5" style="max-width: 800px;">
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {{ form.hidden_tag() }}
+
+    <div class="row g-3">
+      <!-- Hotel -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.hotel_id.label.text }}</label>
+        {{ form.hotel_id(class="form-select", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);") }}
+        {% for err in form.hotel_id.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Type Name -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.name.label.text }}</label>
+        {{ form.name(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);", placeholder="e.g. Presidential Suite") }}
+        {% for err in form.name.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Capacity -->
+      <div class="col-md-4">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.capacity.label.text }}</label>
+        {{ form.capacity(class="form-control", type="number", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);", placeholder="e.g. 2") }}
+        {% for err in form.capacity.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Price Per Night -->
+      <div class="col-md-4">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.price_per_night.label.text }}</label>
+        {{ form.price_per_night(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);", placeholder="e.g. 299.99") }}
+        {% for err in form.price_per_night.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Tax Rate -->
+      <div class="col-md-4">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.tax_rate.label.text }}</label>
+        {{ form.tax_rate(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);", placeholder="e.g. 0.12 for 12%") }}
+        {% for err in form.tax_rate.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Service Fee -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.service_fee.label.text }}</label>
+        {{ form.service_fee(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);", placeholder="e.g. 25.00") }}
+        {% for err in form.service_fee.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Amenities -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.amenities.label.text }}</label>
+        {{ form.amenities(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);", placeholder="King Bed, City View, Free WiFi, Jacuzzi") }}
+        {% for err in form.amenities.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+        <small style="color:var(--text-secondary); font-size:.75rem;">Comma-separated values list</small>
+      </div>
+
+      <!-- Description -->
+      <div class="col-12">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.description.label.text }}</label>
+        {{ form.description(class="form-control", rows=4, style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary); resize:none;", placeholder="Detailed description of room size, layout, beds, amenities, special perks...") }}
+        {% for err in form.description.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Image -->
+      <div class="col-12">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.image.label.text }}</label>
+        {{ form.image(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);") }}
+        {% for err in form.image.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+        {% if rt and rt.image_url %}
+        <div class="mt-2">
+          <small style="color:var(--text-secondary); display:block; margin-bottom:.5rem;">Current Image:</small>
+          <img src="{{ rt.image_url if rt.image_url.startswith('http') else url_for('static', filename='uploads/rooms/' ~ rt.image_url) }}" alt="Current Image" style="max-width:200px; border-radius:.5rem; border:1px solid var(--border-color);">
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="col-12 mt-4 d-flex gap-3">
+        <button type="submit" class="btn btn-gold px-5">{{ form.submit.label.text }}</button>
+        <a href="{{ url_for('admin.room_types') }}" class="btn" style="background:transparent; border:1px solid var(--border-color); color:var(--text-secondary);">Cancel</a>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

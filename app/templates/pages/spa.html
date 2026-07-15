@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Spa & Wellness{% endblock %}
+{% block meta_description %}Indulge in The Vespera Collection's private thermal spas, signature massage therapies, and serene zen treatment rooms.{% endblock %}
+
+{% block content %}
+
+<!-- Header -->
+<section class="page-header" style="background: linear-gradient(rgba(7, 8, 11, 0.6), rgba(7, 8, 11, 0.8)), url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1600&h=700&q=80') center/cover no-repeat;">
+  <div class="container">
+    <div class="section-label" style="color: var(--gold);">✦ EXCLUSIVE RETREAT</div>
+    <h1 class="page-header-title">Spa & Wellness</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb breadcrumb-luxury justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{{ url_for('main.home') }}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Spa & Wellness</li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<!-- Overview -->
+<section class="section-padding bg-dark-luxury">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="section-label">✦ THERMAL HAVEN</div>
+        <h2 class="section-title" style="font-family: var(--font-serif); font-size: 2.5rem;">A Sanctuary For <br><span>The Mind & Body</span></h2>
+        <p style="color:var(--text-secondary); line-height: 1.8; margin-top: 1.5rem;">
+          At Vespera, we believe wellness is a holistic art form. Our sanctuaries are designed to suspend time and invite you into a world of pure restoration. Incorporating organic mineral clays, aromatic floral extracts, and ancestral treatment methods, each therapy is tailored to your unique biological rhythm.
+        </p>
+        <p style="color:var(--text-secondary); line-height: 1.8;">
+          Wander through our eucalyptus steam caves, swim in carbonated thermal spring basins, or retreat to our quiet relaxation chambers with sound bath infusions.
+        </p>
+        <div class="row g-4 mt-2">
+          <div class="col-6">
+            <h5 class="text-gold" style="font-family: var(--font-serif);">Therapeutic Massages</h5>
+            <p style="color:var(--text-secondary); font-size:.85rem;">Deep tissue releases, warm basalt stone treatments, and customized aromatherapy.</p>
+          </div>
+          <div class="col-6">
+            <h5 class="text-gold" style="font-family: var(--font-serif);">Facial Radiance</h5>
+            <p style="color:var(--text-secondary); font-size:.85rem;">Hydro-infusions and pure gold-leaf peptide treatments for total skin renewal.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="position-relative">
+          <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&h=600&q=80" alt="Vespera Spa Pool" class="img-fluid rounded-lg shadow-lg border border-gold" style="border-radius: var(--border-radius-lg); transform: rotate(1deg);">
+          <div style="position: absolute; bottom:-20px; left:-20px; width:150px; height:150px; border-left: 2px solid var(--gold); border-bottom: 2px solid var(--gold); z-index: -1;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Grid -->
+<section class="section-padding" style="background: var(--bg-secondary);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">✦ SPA TIER SELECTION</div>
+      <h2 class="section-title">Bespoke <span>Treatments</span></h2>
+      <div class="section-divider"></div>
+      <p style="color:var(--text-secondary); max-width: 500px; margin:0 auto;">Browse our premium wellness therapies, conducted by certified international practitioners.</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Card 1 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="hotel-card">
+          <div class="hotel-card-img" style="height: 250px;">
+            <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&h=530&q=80" alt="Signature Massage">
+            <div class="hotel-card-badge">Aromatherapy</div>
+          </div>
+          <div class="hotel-card-body">
+            <h4 style="font-family: var(--font-serif); font-weight:700;" class="text-gold">Symphony Massage</h4>
+            <p style="color:var(--text-secondary); font-size:.85rem; min-height: 70px;">
+              A full-body ritual using pure warm cypress oils and sound therapy. Designed to melt stress and restore structural muscle alignment.
+            </p>
+            <div class="d-flex justify-content-between align-items-center mt-3 pt-2" style="border-top:1px solid var(--border-color)">
+              <span class="text-gold fw-bold" style="font-family: var(--font-serif); font-size: 1.25rem;">$210 <small style="font-size: .75rem; color:var(--text-secondary)">/ 90 mins</small></span>
+              <a href="{{ url_for('main.contact') }}" class="btn btn-gold btn-sm">Enquire Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="hotel-card">
+          <div class="hotel-card-img" style="height: 250px;">
+            <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=800&h=530&q=80" alt="Facial Therapy">
+            <div class="hotel-card-badge">Skin Science</div>
+          </div>
+          <div class="hotel-card-body">
+            <h4 style="font-family: var(--font-serif); font-weight:700;" class="text-gold">24K Gold Cellular Facial</h4>
+            <p style="color:var(--text-secondary); font-size:.85rem; min-height: 70px;">
+              Premium anti-aging facial utilizing liquid gold extracts and microcurrent technology to restructure and lift facial layers.
+            </p>
+            <div class="d-flex justify-content-between align-items-center mt-3 pt-2" style="border-top:1px solid var(--border-color)">
+              <span class="text-gold fw-bold" style="font-family: var(--font-serif); font-size: 1.25rem;">$290 <small style="font-size: .75rem; color:var(--text-secondary)">/ 75 mins</small></span>
+              <a href="{{ url_for('main.contact') }}" class="btn btn-gold btn-sm">Enquire Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="hotel-card">
+          <div class="hotel-card-img" style="height: 250px;">
+            <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&h=530&q=80" alt="Detox wrap">
+            <div class="hotel-card-badge">Detox</div>
+          </div>
+          <div class="hotel-card-body">
+            <h4 style="font-family: var(--font-serif); font-weight:700;" class="text-gold">Volcanic Clay Wrap</h4>
+            <p style="color:var(--text-secondary); font-size:.85rem; min-height: 70px;">
+              Purifying cocoon wrap blending thermal mineral waters and natural ash clay. Draws out deep toxins and feeds skin micronutrients.
+            </p>
+            <div class="d-flex justify-content-between align-items-center mt-3 pt-2" style="border-top:1px solid var(--border-color)">
+              <span class="text-gold fw-bold" style="font-family: var(--font-serif); font-size: 1.25rem;">$245 <small style="font-size: .75rem; color:var(--text-secondary)">/ 80 mins</small></span>
+              <a href="{{ url_for('main.contact') }}" class="btn btn-gold btn-sm">Enquire Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonial Slider / Call to Action -->
+<section class="section-padding bg-dark-luxury text-center">
+  <div class="container">
+    <div class="section-label">✦ EXPERIENCE TRANQUILITY</div>
+    <h2 class="section-title" style="color:white; margin:1rem 0;">Ready to Restore Balance?</h2>
+    <p style="color:var(--text-secondary); max-width: 550px; margin: 0 auto 2.5rem;">
+      Complimentary access to the Thermal Suite and Infinity Pools is included with all Presidential Suite and Junior Suite bookings.
+    </p>
+    <div class="d-flex justify-content-center gap-3">
+      <a href="{{ url_for('main.rooms') }}" class="btn btn-gold px-4 py-3">Book Accommodations</a>
+      <a href="{{ url_for('main.contact') }}" class="btn btn-outline-gold px-4 py-3">Contact Spa Desk</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

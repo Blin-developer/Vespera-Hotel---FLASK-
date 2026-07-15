@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Create Account - The Vespera Collection{% endblock %}
+
+{% block content %}
+<section style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:3rem 1rem; background:var(--bg-secondary)">
+  <div class="card-glass p-4 p-md-5" style="max-width:540px; width: 100%; border: 1px solid var(--border-color); border-radius: var(--border-radius-lg); backdrop-filter: blur(20px);">
+    
+    <!-- Brand Logo Monogram -->
+    <div class="text-center mb-4">
+      <div style="font-family: var(--font-serif); font-size: 2.25rem; font-weight: 500; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: 2px;">VESPERA</div>
+      <p style="color:var(--text-secondary); font-size:.8rem; text-transform: uppercase; letter-spacing: 1px;">The Art of Refined Living</p>
+    </div>
+
+    <h2 class="text-center mb-1" style="font-family:var(--font-serif); font-size:1.6rem; color:var(--text-primary); font-weight: 300;">Register Account</h2>
+    <p class="text-center mb-4" style="color:var(--text-secondary); font-size:.875rem">Join our exclusive community of luxury travelers.</p>
+
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      
+      <!-- Username -->
+      <div class="mb-3">
+        <label class="form-label-luxury">Username</label>
+        {{ form.username(class="form-control form-control-luxury", placeholder="johndoe", id="username") }}
+        {% if form.username.errors %}
+        <div class="text-danger mt-1" style="font-size:.8rem">{{ form.username.errors[0] }}</div>
+        {% endif %}
+      </div>
+      
+      <!-- Email -->
+      <div class="mb-3">
+        <label class="form-label-luxury">Email Address</label>
+        {{ form.email(class="form-control form-control-luxury", placeholder="you@example.com", id="reg_email") }}
+        {% if form.email.errors %}
+        <div class="text-danger mt-1" style="font-size:.8rem">{{ form.email.errors[0] }}</div>
+        {% endif %}
+      </div>
+      
+      <!-- Password / Confirm row -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-6">
+          <label class="form-label-luxury">Password</label>
+          {{ form.password(class="form-control form-control-luxury", placeholder="Min. 8 characters", id="reg_password") }}
+          {% if form.password.errors %}
+          <div class="text-danger mt-1" style="font-size:.8rem">{{ form.password.errors[0] }}</div>
+          {% endif %}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label-luxury">Confirm Password</label>
+          {{ form.confirm_password(class="form-control form-control-luxury", placeholder="Repeat password", id="confirm_password") }}
+          {% if form.confirm_password.errors %}
+          <div class="text-danger mt-1" style="font-size:.8rem">{{ form.confirm_password.errors[0] }}</div>
+          {% endif %}
+        </div>
+      </div>
+      
+      <!-- Submit -->
+      <button type="submit" class="btn btn-gold w-100 py-3">
+        <i class="bi bi-person-plus me-2"></i>Create Account
+      </button>
+    </form>
+
+    <div class="text-center mt-4" style="font-size: .875rem;">
+      <span style="color:var(--text-secondary);">Already have an account?</span>
+      <a href="{{ url_for('auth.login') }}" class="ms-1 text-gold fw-bold" style="text-decoration: underline;">Login Here</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

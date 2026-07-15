@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{% block meta_description %}The Vespera Collection - Ultra-luxury 5-star hotel reserves, fine dining, premium spa, and bespoke retreats.{% endblock %}">
+  <title>{% block title %}The Vespera Collection{% endblock %} | 5-Star Luxury Hotels</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%2307080b'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='%23d4af37' font-family='serif'>V</text></svg>">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+
+  <!-- Bootstrap 5 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <style>
+    /* Premium visual helpers */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--gold-gradient);
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s ease-out;
+    }
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: rgba(18, 22, 34, 0.85);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    .back-to-top:hover {
+      background: var(--gold-gradient);
+      color: var(--dark) !important;
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+    }
+  </style>
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- Reading Progress Bar -->
+<div id="scroll-progress"></div>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav class="navbar navbar-luxury navbar-expand-lg">
+  <div class="container">
+
+    <!-- Brand Logo -->
+    <a class="navbar-brand-luxury d-flex align-items-center gap-2" href="{{ url_for('main.home') }}">
+      <span style="font-size: 1.6rem; letter-spacing: 3px; font-weight: 500; font-family: var(--font-serif); text-transform: uppercase;">VESPERA</span>
+      <span style="color:var(--gold); font-size: 1.1rem; opacity: 0.8;">✦</span>
+    </a>
+
+    <!-- Mobile Toggle -->
+    <button class="navbar-toggler border-0 text-gold" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarMain"
+            aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+      <i class="bi bi-list fs-2" style="color:var(--gold)"></i>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarMain">
+
+      <!-- Center Nav Links -->
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+        <li class="nav-item">
+          <a class="nav-link-luxury {% if request.endpoint == 'main.home' %}active{% endif %}"
+             href="{{ url_for('main.home') }}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link-luxury {% if request.endpoint == 'main.hotels' %}active{% endif %}"
+             href="{{ url_for('main.hotels') }}">Destinations</a>
+        </li>
+        
+        <!-- Rooms & Suites Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link-luxury dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            Accommodations
+          </a>
+          <ul class="dropdown-menu border-0 shadow-lg" style="background:var(--bg-card); border:1px solid var(--border-color) !important; border-radius: var(--border-radius-lg); backdrop-filter: blur(20px);">
+            <li><a class="dropdown-item py-2" href="{{ url_for('main.rooms') }}" style="color:var(--text-primary); font-size:.875rem">
+              <i class="bi bi-door-closed me-2 text-gold"></i>Rooms</a></li>
+            <li><a class="dropdown-item py-2" href="{{ url_for('main.suites') }}" style="color:var(--text-primary); font-size:.875rem">
+              <i class="bi bi-gem me-2 text-gold"></i>Suites</a></li>
+          </ul>
+        </li>
+
+        <!-- Experiences Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link-luxury dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            Experiences
+          </a>
+          <ul class="dropdown-menu border-0 shadow-lg" style="background:var(--bg-card); border:1px solid var(--border-color) !important; border-radius: var(--border-radius-lg); backdrop-filter: blur(20px);">
+            <li><a class="dropdown-item py-2" href="{{ url_for('main.restaurant') }}" style="color:var(--text-primary); font-size:.875rem">
+              <i class="bi bi-cup-hot me-2 text-gold"></i>Fine Dining</a></li>
+            <li><a class="dropdown-item py-2" href="{{ url_for('main.spa') }}" style="color:var(--text-primary); font-size:.875rem">
+              <i class="bi bi-flower1 me-2 text-gold"></i>Spa & Wellness</a></li>
+            <li><a class="dropdown-item py-2" href="{{ url_for('main.pool') }}" style="color:var(--text-primary); font-size:.875rem">
+              <i class="bi bi-water me-2 text-gold"></i>Infinity Pool</a></li>
+            <li><a class="dropdown-item py-2" href="{{ url_for('main.services') }}" style="color:var(--text-primary); font-size:.875rem">
+              <i class="bi bi-stars me-2 text-gold"></i>Bespoke Services</a></li>
+            <li><a class="dropdown-item py-2" href="{{ url_for('main.blog') }}" style="color:var(--text-primary); font-size:.875rem">
+              <i class="bi bi-journal-text me-2 text-gold"></i>Travel Journal</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link-luxury {% if request.endpoint == 'main.offers' %}active{% endif %}"
+             href="{{ url_for('main.offers') }}">Offers</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link-luxury {% if request.endpoint == 'main.gallery' %}active{% endif %}"
+             href="{{ url_for('main.gallery') }}">Gallery</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link-luxury {% if request.endpoint == 'main.about' %}active{% endif %}"
+             href="{{ url_for('main.about') }}">About Us</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link-luxury {% if request.endpoint == 'main.contact' %}active{% endif %}"
+             href="{{ url_for('main.contact') }}">Contact</a>
+        </li>
+      </ul>
+
+      <!-- Right Side Actions -->
+      <div class="d-flex align-items-center gap-3">
+
+        <!-- Dark Mode Toggle -->
+        <button class="dark-mode-toggle" onclick="toggleTheme()" id="themeToggle" style="border: 1px solid var(--border-color); font-weight: 500; font-size: 0.8rem;">
+          <i class="bi bi-sun-fill text-gold" id="themeIcon"></i>
+          <span id="themeLabel">Light</span>
+        </button>
+
+        {% if current_user.is_authenticated %}
+          <!-- Notifications Bell -->
+          <div class="position-relative">
+            <a href="{{ url_for('auth.notifications') }}" class="btn btn-sm border-0 position-relative"
+               style="color:var(--text-primary); background:rgba(212,175,55,0.08); border-radius:.5rem; padding:.4rem .75rem;">
+              <i class="bi bi-bell fs-5" style="color:var(--gold)"></i>
+              {% if unread_notifications_count > 0 %}
+              <span class="notif-badge" style="background:var(--gold); color:var(--dark);">{{ unread_notifications_count }}</span>
+              {% endif %}
+            </a>
+          </div>
+
+          <!-- User Dropdown -->
+          <div class="dropdown">
+            <button class="btn btn-sm d-flex align-items-center gap-2 border-0"
+                    style="background:rgba(212,175,55,0.1); border:1px solid rgba(212,175,55,0.3) !important; border-radius:.5rem; padding:.4rem 1rem; color:var(--text-primary); font-size:.875rem; font-weight:600;"
+                    data-bs-toggle="dropdown">
+              <img src="{{ url_for('static', filename='uploads/profiles/' ~ current_user.profile_picture) if current_user.profile_picture and current_user.profile_picture != 'default.jpg' else 'https://ui-avatars.com/api/?name=' ~ current_user.username ~ '&background=d4af37&color=07080b&bold=true&size=64' }}"
+                   class="rounded-circle" style="width:24px;height:24px;object-fit:cover;" alt="{{ current_user.username }}">
+              {{ current_user.username[:12] }}
+              <i class="bi bi-chevron-down ms-1" style="font-size:.65rem; opacity:.7"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg" style="background:var(--bg-card); border:1px solid var(--border-color) !important; border-radius:.5rem; min-width:200px; padding:.5rem; backdrop-filter: blur(20px);">
+              <li class="px-3 py-2 border-bottom mb-1" style="border-color:var(--border-color) !important;">
+                <div style="font-size:.8rem; color:var(--text-secondary);">Signed in as</div>
+                <div style="font-weight:700; color:var(--gold); font-size:.875rem;">{{ current_user.email }}</div>
+              </li>
+              <li><a class="dropdown-item d-flex align-items-center gap-2" href="{{ url_for('auth.profile') }}" style="color:var(--text-primary); font-size:.875rem; border-radius:.25rem;">
+                <i class="bi bi-person text-gold"></i> Dashboard</a></li>
+              {% if current_user.is_admin %}
+              <li><a class="dropdown-item d-flex align-items-center gap-2" href="{{ url_for('admin.dashboard') }}" style="color:var(--text-primary); font-size:.875rem; border-radius:.25rem;">
+                <i class="bi bi-speedometer2 text-gold"></i> Admin Dashboard</a></li>
+              {% endif %}
+              <li><hr class="dropdown-divider" style="border-color:var(--border-color); margin:.25rem 0;"></li>
+              <li><a class="dropdown-item d-flex align-items-center gap-2" href="{{ url_for('auth.logout') }}" style="color:#ef4444; font-size:.875rem; border-radius:.25rem;">
+                <i class="bi bi-box-arrow-right"></i> Logout</a></li>
+            </ul>
+          </div>
+        {% else %}
+          <a href="{{ url_for('auth.login') }}" class="btn-outline-gold btn btn-sm py-2 px-3">Login</a>
+          <a href="{{ url_for('auth.register') }}" class="btn-gold btn btn-sm py-2 px-3">Register</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     FLASH MESSAGES
+     ============================================================ -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="position-fixed top-0 start-50 translate-middle-x" style="margin-top:90px; z-index:9999; width:min(500px,95vw);">
+      {% for category, message in messages %}
+        <div class="alert-luxury alert alert-{{ category }} alert-dismissible shadow" role="alert" style="backdrop-filter: blur(10px);">
+          <i class="bi bi-{% if category == 'success' %}check-circle-fill{% elif category == 'danger' %}x-circle-fill{% elif category == 'warning' %}exclamation-triangle-fill{% else %}info-circle-fill{% endif %} me-2"></i>
+          {{ message }}
+          <button type="button" class="btn-close btn-close-sm" data-bs-dismiss="alert" style="filter: invert(1) sepia(1) saturate(5) hue-rotate(0deg)"></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- ============================================================
+     MAIN CONTENT
+     ============================================================ -->
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer-luxury">
+  <div class="container">
+    <div class="row g-5">
+
+      <!-- Brand Column -->
+      <div class="col-lg-4">
+        <div class="footer-brand mb-3 d-flex align-items-center gap-2">
+          <span style="font-family: var(--font-serif); font-weight: 500; font-size: 1.8rem; letter-spacing: 2px;">VESPERA</span>
+          <span style="color:var(--gold);">✦</span>
+        </div>
+        <p style="color:var(--text-secondary); font-size:.875rem; line-height:1.8; max-width:320px;">
+          An exclusive sanctuary of refined living, offering world-class five-star accommodation, bespoke concierge suites, and Michelin-starred culinary dining.
+        </p>
+        <div class="mt-4 d-flex gap-2">
+          <a href="#" class="social-icon" title="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon" title="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon" title="Twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-icon" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="social-icon" title="YouTube"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-lg-2 col-md-4 col-6">
+        <div class="footer-heading">Destinations</div>
+        <a href="{{ url_for('main.hotels') }}" class="footer-link">Palazzo Rome</a>
+        <a href="{{ url_for('main.hotels') }}" class="footer-link">Azure Santorini</a>
+        <a href="{{ url_for('main.hotels') }}" class="footer-link">Alpine Zermatt</a>
+        <a href="{{ url_for('main.hotels') }}" class="footer-link">Oasis Dubai</a>
+        <a href="{{ url_for('main.hotels') }}" class="footer-link">Ryokan Kyoto</a>
+        <a href="{{ url_for('main.hotels') }}" class="footer-link">Tower New York</a>
+      </div>
+
+      <!-- Support -->
+      <div class="col-lg-2 col-md-4 col-6">
+        <div class="footer-heading">Explore</div>
+        <a href="{{ url_for('main.rooms') }}" class="footer-link">Rooms</a>
+        <a href="{{ url_for('main.suites') }}" class="footer-link">Luxury Suites</a>
+        <a href="{{ url_for('main.restaurant') }}" class="footer-link">Fine Dining</a>
+        <a href="{{ url_for('main.spa') }}" class="footer-link">Spa & Wellness</a>
+        <a href="{{ url_for('main.pool') }}" class="footer-link">Infinity Pool</a>
+        <a href="{{ url_for('main.offers') }}" class="footer-link">Seasonal Offers</a>
+        <a href="{{ url_for('main.blog') }}" class="footer-link">Travel Blog</a>
+      </div>
+
+      <!-- Support/Contact info -->
+      <div class="col-lg-4 col-md-4">
+        <div class="footer-heading">Newsletter</div>
+        <p style="color:var(--text-secondary); font-size:.875rem; margin-bottom:1.5rem;">
+          Subscribe to our bespoke newsletter to receive private offers, collection reviews, and travel updates.
+        </p>
+        <form id="newsletter-form">
+          <div class="newsletter-input-group" style="border: 1px solid var(--border-color); border-radius: var(--border-radius);">
+            <input type="email" class="newsletter-input" placeholder="Your email address..." required style="font-size: .85rem;">
+            <button class="btn-gold btn px-4" type="submit" style="border-radius: 0;">
+              <i class="bi bi-send"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <hr class="footer-divider">
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <p class="mb-0" style="color:var(--text-secondary); font-size:.8rem;">
+        © 2026 <span style="color:var(--gold); font-weight:600;">The Vespera Collection</span>. All rights reserved.
+      </p>
+      <div class="d-flex gap-3">
+        <a href="{{ url_for('main.privacy') }}" style="color:var(--text-secondary); font-size:.8rem; transition: var(--transition);">Privacy Policy</a>
+        <a href="{{ url_for('main.terms') }}" style="color:var(--text-secondary); font-size:.8rem; transition: var(--transition);">Terms of Service</a>
+        <a href="{{ url_for('main.faq') }}" style="color:var(--text-secondary); font-size:.8rem; transition: var(--transition);">FAQs</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Back-to-Top Button -->
+<button class="back-to-top" id="backToTop" title="Back to Top">
+  <i class="bi bi-arrow-up fs-5"></i>
+</button>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script>
+  // Reading Progress Bar
+  window.addEventListener('scroll', () => {
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+    document.getElementById('scroll-progress').style.width = scrolled + '%';
+  });
+
+  // Back-to-Top Button Toggle
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {
+      backToTop.classList.add('show');
+    } else {
+      backToTop.classList.remove('show');
+    }
+  });
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

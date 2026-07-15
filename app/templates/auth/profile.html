@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% block title %}Guest Dashboard - The Vespera Collection{% endblock %}
+
+{% block content %}
+<div class="page-header" style="background: linear-gradient(rgba(7,8,11,0.7), rgba(7,8,11,0.85)), url('https://images.unsplash.com/photo-1506084868230-bb9d95c24759?auto=format&fit=crop&w=1600&h=500&q=80') center/cover no-repeat;">
+  <div class="container">
+    <div class="section-label" style="color: var(--gold);">✦ MEMBER AREA</div>
+    <h1 class="page-header-title">Guest Dashboard</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb breadcrumb-luxury justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="{{ url_for('main.home') }}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">My Profile</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<section class="section-padding-sm" style="background:var(--bg-secondary)">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Sidebar -->
+      <div class="col-lg-3">
+        <div class="card-glass sticky-top" style="top:90px; border: 1px solid var(--border-color); border-radius: var(--border-radius-lg); overflow: hidden;">
+          <div class="text-center p-4" style="border-bottom: 1px solid var(--border-color);">
+            <img src="{{ url_for('static', filename='uploads/profiles/' ~ current_user.profile_picture) if current_user.profile_picture and current_user.profile_picture != 'default.jpg' else 'https://ui-avatars.com/api/?name=' ~ current_user.username ~ '&background=d4af37&color=07080b&bold=true&size=100' }}"
+                 class="dashboard-avatar mb-3" alt="{{ current_user.username }}"
+                 style="border: 2px solid var(--gold);"
+                 onerror="this.src='https://ui-avatars.com/api/?name={{ current_user.username }}&background=d4af37&color=07080b&bold=true&size=100'">
+            <div style="font-family:var(--font-serif); font-size:1.1rem; font-weight:600; color:var(--text-primary)">{{ current_user.username }}</div>
+            <div style="color:var(--text-secondary); font-size:.8rem">{{ current_user.email }}</div>
+            <span class="status-badge {{ 'badge-confirmed' if current_user.is_admin else 'badge-completed' }} mt-2 d-inline-block">
+              {{ 'Administrator' if current_user.is_admin else 'Member' }}
+            </span>
+          </div>
+          <nav class="py-2">
+            <a href="{{ url_for('auth.profile') }}" class="dashboard-nav-item active">
+              <i class="bi bi-person"></i> My Profile
+            </a>
+            <a href="{{ url_for('auth.edit_profile') }}" class="dashboard-nav-item">
+              <i class="bi bi-pencil"></i> Edit Profile
+            </a>
+            <a href="{{ url_for('auth.change_password') }}" class="dashboard-nav-item">
+              <i class="bi bi-shield-lock"></i> Change Password
+            </a>
+            <a href="{{ url_for('auth.notifications') }}" class="dashboard-nav-item">
+              <i class="bi bi-bell"></i> Notifications
+              {% if unread_notifications_count > 0 %}
+              <span class="ms-auto badge bg-danger" style="font-size:.65rem">{{ unread_notifications_count }}</span>
+              {% endif %}
+            </a>
+            {% if current_user.is_admin %}
+            <a href="{{ url_for('admin.dashboard') }}" class="dashboard-nav-item">
+              <i class="bi bi-speedometer2 text-gold"></i> Admin Panel
+            </a>
+            {% endif %}
+          </nav>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-lg-9">
+        
+        <!-- Statistics summary cards -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-4">
+            <div class="admin-stat-card">
+              <div style="color:var(--text-secondary); font-size:.75rem; text-transform:uppercase; letter-spacing:.5px;">Total Reservations</div>
+              <div class="admin-stat-number mt-1">{{ stats.total_bookings }}</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="admin-stat-card">
+              <div style="color:var(--text-secondary); font-size:.75rem; text-transform:uppercase; letter-spacing:.5px;">Total Invested</div>
+              <div class="admin-stat-number mt-1">${{ "%.2f"|format(stats.total_spent) }}</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="admin-stat-card">
+              <div style="color:var(--text-secondary); font-size:.75rem; text-transform:uppercase; letter-spacing:.5px;">Upcoming Stays</div>
+              <div class="admin-stat-number mt-1">{{ stats.upcoming_stays }}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-glass p-4 mb-4" style="border: 1px solid var(--border-color); border-radius: var(--border-radius-lg);">
+          <h3 class="mb-4" style="font-family:var(--font-serif); color:var(--text-primary); font-weight: 500;">
+            <i class="bi bi-journal-bookmark text-gold me-2"></i>My Reservations
+          </h3>
+          {% if reservations %}
+          <div class="table-responsive">
+            <table class="table-luxury w-100" style="border-radius:var(--border-radius); overflow:hidden">
+              <thead>
+                <tr>
+                  <th>Hotel</th>
+                  <th>Room</th>
+                  <th>Dates</th>
+                  <th>Nights</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for res in reservations|sort(attribute='created_at', reverse=True) %}
+                <tr>
+                  <td><strong class="text-gold">{{ res.room.room_type.hotel.name }}</strong></td>
+                  <td style="font-size:.8rem">
+                    {{ res.room.room_number }}<br>
+                    <span style="color:var(--text-secondary)">{{ res.room.room_type.hotel.name }}</span>
+                  </td>
+                  <td style="font-size:.8rem">
+                    {{ res.check_in_date.strftime('%d %b %Y') }}<br>
+                    <span style="color:var(--text-secondary)">→ {{ res.check_out_date.strftime('%d %b %Y') }}</span>
+                  </td>
+                  <td>{{ res.total_nights }}</td>
+                  <td><strong class="text-gold">${{ "%.2f"|format(res.total_price) }}</strong></td>
+                  <td>
+                    <span class="status-badge badge-{{ res.status|lower }}">{{ res.status }}</span>
+                  </td>
+                  <td>
+                    <div class="d-flex gap-1 flex-wrap">
+                      <a href="{{ url_for('booking.confirmation', reservation_id=res.id) }}" class="btn btn-sm btn-outline-gold py-1 px-2" title="View Details">
+                        <i class="bi bi-eye"></i>
+                      </a>
+                      {% if res.payment %}
+                      <a href="{{ url_for('booking.download_invoice', reservation_id=res.id) }}" class="btn btn-sm btn-dark-luxury py-1 px-2" title="Download Invoice">
+                        <i class="bi bi-file-pdf"></i>
+                      </a>
+                      {% endif %}
+                      {% if res.status not in ['Cancelled'] %}
+                      <form method="post" action="{{ url_for('booking.cancel', reservation_id=res.id) }}"
+                            onsubmit="return confirm('Are you sure you want to cancel your reservation at {{ res.room.room_type.hotel.name }}?')">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn btn-sm btn-danger py-1 px-2" title="Cancel Reservation">
+                          <i class="bi bi-x-circle"></i>
+                        </button>
+                      </form>
+                      {% endif %}
+                    </div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <div class="text-center py-5">
+            <i class="bi bi-calendar-x fs-1 text-gold opacity-50"></i>
+            <p class="mt-3" style="color:var(--text-secondary)">You have no reservations yet.</p>
+            <a href="{{ url_for('main.rooms') }}" class="btn btn-gold mt-2">Browse Accommodations</a>
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Payment History Card -->
+        <div class="card-glass p-4" style="border: 1px solid var(--border-color); border-radius: var(--border-radius-lg);">
+          <h3 class="mb-4" style="font-family:var(--font-serif); color:var(--text-primary); font-weight: 500;">
+            <i class="bi bi-credit-card text-gold me-2"></i>Payment History
+          </h3>
+          {% if payments %}
+          <div class="table-responsive">
+            <table class="table-luxury w-100" style="border-radius:var(--border-radius); overflow:hidden">
+              <thead>
+                <tr>
+                  <th>Transaction ID</th>
+                  <th>Hotel</th>
+                  <th>Payment Method</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for pay in payments %}
+                <tr>
+                  <td><code style="color:var(--gold); font-size: .8rem; font-weight: 600;">{{ pay.transaction_id }}</code></td>
+                  <td><strong style="color: var(--text-primary);">{{ pay.reservation.room.room_type.hotel.name }}</strong></td>
+                  <td>{{ pay.payment_method }}</td>
+                  <td><strong class="text-gold">${{ "%.2f"|format(pay.amount) }}</strong></td>
+                  <td>
+                    <span class="status-badge badge-{{ pay.payment_status|lower }}">{{ pay.payment_status }}</span>
+                  </td>
+                  <td style="font-size: .8rem; color: var(--text-secondary);">
+                    {{ pay.created_at.strftime('%d %b %Y %H:%M') }}
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <div class="text-center py-4">
+            <i class="bi bi-credit-card-2-back fs-1 text-gold opacity-50"></i>
+            <p class="mt-2 mb-0" style="color:var(--text-secondary)">No transaction history found.</p>
+          </div>
+          {% endif %}
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

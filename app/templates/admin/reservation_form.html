@@ -1,0 +1,90 @@
+{% extends "admin/base_admin.html" %}
+{% block admin_title %}{{ title }}{% endblock %}
+
+{% block admin_content %}
+<div class="admin-header">
+  <div class="d-flex align-items-center gap-2 mb-1" style="color:var(--text-secondary); font-size:.85rem;">
+    <a href="{{ url_for('admin.reservations') }}" style="color:var(--gold)">Reservations</a>
+    <i class="bi bi-chevron-right" style="font-size:.7rem"></i>
+    <span>{{ title }}</span>
+  </div>
+  <h1>{{ title }}</h1>
+</div>
+
+{% if res %}
+<div class="card-luxury p-3 mb-4" style="max-width:800px; border:1px solid rgba(201,162,39,.25);">
+  <div class="row g-2" style="font-size:.85rem;">
+    <div class="col-sm-4">
+      <div style="color:var(--text-secondary);">Guest</div>
+      <div style="font-weight:600;">{{ res.user.username }}</div>
+      <div style="color:var(--text-secondary); font-size:.75rem;">{{ res.user.email }}</div>
+    </div>
+    <div class="col-sm-4">
+      <div style="color:var(--text-secondary);">Property / Room</div>
+      <div style="font-weight:600;">{{ res.room.room_type.hotel.name }}</div>
+      <div style="color:var(--text-secondary); font-size:.75rem;">{{ res.room.room_type.name }} — #{{ res.room.room_number }}</div>
+    </div>
+    <div class="col-sm-4">
+      <div style="color:var(--text-secondary);">Booking Ref</div>
+      <div style="font-weight:600; color:var(--gold);">{{ res.room.room_type.hotel.name }}</div>
+      <div style="color:var(--text-secondary); font-size:.75rem;">Current: <span class="badge-status badge-{% if res.status == 'Confirmed' %}confirmed{% elif res.status == 'Pending' %}pending{% else %}cancelled{% endif %}">{{ res.status }}</span></div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<div class="card-luxury p-4 p-md-5" style="max-width: 800px;">
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="row g-3">
+
+      <!-- Check-In Date -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.check_in_date.label.text }}</label>
+        {{ form.check_in_date(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);") }}
+        {% for err in form.check_in_date.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Check-Out Date -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.check_out_date.label.text }}</label>
+        {{ form.check_out_date(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);") }}
+        {% for err in form.check_out_date.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Number of Guests -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.number_of_guests.label.text }}</label>
+        {{ form.number_of_guests(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);", min=1) }}
+        {% for err in form.number_of_guests.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Status -->
+      <div class="col-md-6">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.status.label.text }}</label>
+        {{ form.status(class="form-control", style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary);") }}
+        {% for err in form.status.errors %}<div class="text-danger" style="font-size:.8rem;">{{ err }}</div>{% endfor %}
+      </div>
+
+      <!-- Admin Notes -->
+      <div class="col-12">
+        <label class="form-label" style="color:var(--text-secondary); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px;">{{ form.notes.label.text }}</label>
+        {{ form.notes(class="form-control", rows=3, style="background:var(--bg-primary); border-color:var(--border-color); color:var(--text-primary); resize:none;", placeholder="Internal notes (not sent to guest)...") }}
+      </div>
+
+      <div class="col-12">
+        <div class="p-3 rounded" style="background:rgba(231,76,60,.06); border:1px solid rgba(231,76,60,.2); font-size:.82rem; color:var(--text-secondary);">
+          <i class="bi bi-info-circle" style="color:#E74C3C;"></i>
+          Changing dates will automatically <strong>recalculate the total price</strong> based on the current room type rate.
+          Changing status to <strong>Cancelled</strong> will mark the room as available and refund the payment record.
+        </div>
+      </div>
+
+      <div class="col-12 mt-4 d-flex gap-3">
+        <button type="submit" class="btn btn-gold px-5">{{ form.submit.label.text }}</button>
+        <a href="{{ url_for('admin.reservations') }}" class="btn" style="background:transparent; border:1px solid var(--border-color); color:var(--text-secondary);">Cancel</a>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}
